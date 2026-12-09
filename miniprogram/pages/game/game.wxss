@@ -83,6 +83,41 @@
   color: #848E96;
 }
 
+.wide-tile {
+  background-color: #FFFFFF;
+  border-radius: 26rpx;
+  padding: 28rpx 28rpx;
+  box-shadow: 0 4rpx 18rpx rgba(20, 30, 40, 0.035);
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  flex-shrink: 0;
+}
+
+.wide-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wide-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #181C1F;
+}
+
+.wide-sub {
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  color: #848E96;
+}
+
+.wide-go {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1F6E5C;
+  flex-shrink: 0;
+}
+
 .font-pill {
   font-size: 26rpx;
   font-weight: 600;

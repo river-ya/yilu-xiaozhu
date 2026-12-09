@@ -25,6 +25,9 @@ Page({
     winnerText: '',
     aiThinking: false,
     statusText: '黑方先行',
+    reviewMode: false,
+    reviewIndex: 0,
+    reviewTotal: 0,
     cells: []
   },
 
@@ -40,6 +43,7 @@ Page({
     this.lastMove = null;
     this.hintPos = null;
     this.winLine = [];
+    this.reviewFrames = [];
     this.roomVersion = 0;
 
     let modeLabel = `人机 · ${LEVEL_NAMES[level] || '适中'} · ${myColor === 2 ? '执白' : '执黑'}`;
@@ -141,6 +145,13 @@ Page({
   },
 
   _buildStatusText() {
+    if (this.data.reviewMode) {
+      const idx = this.data.reviewIndex;
+      const total = this.data.reviewTotal;
+      if (idx === 0) return `复盘 · 初始空盘（共 ${total} 手）`;
+      if (idx === total) return `${this.data.winnerText || '对局结束'}（${idx}/${total}）`;
+      return `复盘 · 第 ${idx} / ${total} 手`;
+    }
     if (this.data.gameOver) return this.data.winnerText || '对局结束';
     if (this.data.mode === 'online') {
       if (this.data.roomStatus === 'waiting') return `等待好友加入（房间 ${this.data.roomCode}）`;
@@ -180,7 +191,7 @@ Page({
   },
 
   onTapCell(e) {
-    if (this.data.gameOver || this.data.aiThinking) return;
+    if (this.data.reviewMode || this.data.gameOver || this.data.aiThinking) return;
     if (this.data.mode === 'ai' && this.data.turn !== this.data.myColor) return;
     if (this.data.mode === 'online') {
       if (this.data.roomStatus !== 'playing') {
@@ -265,8 +276,14 @@ Page({
         title: '对局结束',
         content: reason,
         confirmText: '再来一局',
-        cancelText: '看看棋局',
-        success: (res) => { if (res.confirm) this.onRestart(); }
+        cancelText: '复盘看看',
+        success: (res) => {
+          if (res.confirm) {
+            this.onRestart();
+          } else {
+            this.onEnterReview();
+          }
+        }
       });
       return;
     }
@@ -328,6 +345,65 @@ Page({
     wx.showToast({ title: '已用黄圈标出推荐位置', icon: 'none' });
   },
 
+  onEnterReview() {
+    if (this.data.mode === 'online' || !this.history.length) return;
+    this.reviewFrames = this.history.map((snap) => ({
+      board: cloneBoard(snap.board),
+      turn: snap.turn,
+      lastMove: snap.lastMove || null,
+      winLine: []
+    }));
+    this.reviewFrames.push({
+      board: cloneBoard(this.board),
+      turn: this.data.turn,
+      lastMove: this.lastMove || null,
+      winLine: this.winLine.slice()
+    });
+    const total = this.reviewFrames.length - 1;
+    this.setData({ reviewMode: true, reviewIndex: total, reviewTotal: total });
+    this._applyReviewFrame(total);
+    wx.showToast({ title: '已进入复盘，可点上一步/下一步回看', icon: 'none', duration: 2000 });
+  },
+
+  _applyReviewFrame(idx) {
+    const frame = this.reviewFrames && this.reviewFrames[idx];
+    if (!frame) return;
+    this.board = cloneBoard(frame.board);
+    this.lastMove = frame.lastMove;
+    this.hintPos = null;
+    this.winLine = frame.winLine || [];
+    this.setData({
+      reviewIndex: idx,
+      turn: frame.turn,
+      stepCount: idx
+    });
+    this._refreshView();
+  },
+
+  onReviewPrev() {
+    if (!this.data.reviewMode) return;
+    if (this.data.reviewIndex <= 0) {
+      wx.showToast({ title: '已回到开局空盘', icon: 'none' });
+      return;
+    }
+    this._applyReviewFrame(this.data.reviewIndex - 1);
+  },
+
+  onReviewNext() {
+    if (!this.data.reviewMode) return;
+    if (this.data.reviewIndex >= this.data.reviewTotal) {
+      wx.showToast({ title: '已是最后一手', icon: 'none' });
+      return;
+    }
+    this._applyReviewFrame(this.data.reviewIndex + 1);
+  },
+
+  onReviewJump() {
+    if (!this.data.reviewMode) return;
+    const target = this.data.reviewIndex === 0 ? this.data.reviewTotal : 0;
+    this._applyReviewFrame(target);
+  },
+
   onRestart() {
     if (this._aiTimer) clearTimeout(this._aiTimer);
     if (this.data.mode === 'online') {
@@ -338,10 +414,20 @@ Page({
     }
     this.board = createBoard();
     this.history = [];
+    this.reviewFrames = [];
     this.lastMove = null;
     this.hintPos = null;
     this.winLine = [];
-    this.setData({ turn: 1, stepCount: 0, gameOver: false, winnerText: '', aiThinking: false });
+    this.setData({
+      turn: 1,
+      stepCount: 0,
+      gameOver: false,
+      winnerText: '',
+      aiThinking: false,
+      reviewMode: false,
+      reviewIndex: 0,
+      reviewTotal: 0
+    });
     this._refreshView();
     if (this.data.mode === 'ai' && this.data.myColor === 2) {
       this._triggerAIMove();

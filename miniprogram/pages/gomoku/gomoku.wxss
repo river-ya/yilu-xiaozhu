@@ -185,3 +185,6 @@
 .ctrl-btn::after { border: none; }
 .btn-soft { background-color: #FFFFFF; color: #181C1F; border: 2rpx solid #DCE3E0; }
 .btn-main { background-color: #1F6E5C; color: #FFFFFF; }
+.review-bar { gap: 10rpx; }
+.review-bar .ctrl-btn { font-size: 28rpx; padding: 0 6rpx; }
+.ctrl-btn.is-disabled { opacity: 0.42; }

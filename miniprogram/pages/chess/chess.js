@@ -35,6 +35,9 @@ Page({
     movingActive: false,
     lastMoveText: '',
     statusText: '红方先行',
+    reviewMode: false,
+    reviewIndex: 0,
+    reviewTotal: 0,
     cells: []
   },
 
@@ -52,6 +55,7 @@ Page({
     this.legalTargets = [];
     this.lastMove = null;
     this.hintMove = null;
+    this.reviewFrames = [];
     this.roomVersion = 0;
 
     let modeLabel = `人机 · ${LEVEL_NAMES[level] || '适中'} · ${mySide === 'b' ? '执黑' : '执红'}`;
@@ -177,6 +181,13 @@ Page({
   },
 
   _buildStatusText(outcome) {
+    if (this.data.reviewMode) {
+      const idx = this.data.reviewIndex;
+      const total = this.data.reviewTotal;
+      if (idx === 0) return `复盘回看 · 初始开局（共 ${total} 步）`;
+      if (idx === total) return `${this.data.winnerText || '对局结束'}（复盘 ${idx}/${total}）`;
+      return `复盘回看 · 第 ${idx} / ${total} 步`;
+    }
     if (this.data.gameOver) return this.data.winnerText || '对局已结束';
     if (this.data.mode === 'online') {
       if (this.data.roomStatus === 'waiting') {
@@ -202,8 +213,9 @@ Page({
 
   _refreshView() {
     const outcome = getGameOutcome(this.board, this.data.turn);
-    const gameOver = this.data.mode === 'online' ? this.data.gameOver : outcome.over;
-    const winnerText = this.data.mode === 'online' ? this.data.winnerText : outcome.reason;
+    const keepEndState = this.data.mode === 'online' || this.data.reviewMode;
+    const gameOver = keepEndState ? this.data.gameOver : outcome.over;
+    const winnerText = keepEndState ? this.data.winnerText : outcome.reason;
 
     const targetMap = {};
     for (const m of this.legalTargets) {
@@ -255,7 +267,7 @@ Page({
   },
 
   onTapCell(e) {
-    if (this.data.gameOver || this.data.aiThinking || this.data.animating) return;
+    if (this.data.reviewMode || this.data.gameOver || this.data.aiThinking || this.data.animating) return;
     if (this.data.mode === 'online') {
       if (this.data.roomStatus !== 'playing') {
         wx.showToast({ title: '请等待好友加入房间', icon: 'none' });
@@ -427,7 +439,11 @@ Page({
         confirmText: '再来一局',
         cancelText: '复盘看看',
         success: (r) => {
-          if (r.confirm) this.onRestart();
+          if (r.confirm) {
+            this.onRestart();
+          } else {
+            this.onEnterReview();
+          }
         }
       });
       return;
@@ -502,6 +518,67 @@ Page({
     wx.showToast({ title: `推荐走「${label}」（已标出黄框）`, icon: 'none', duration: 2000 });
   },
 
+  onEnterReview() {
+    if (this.data.mode === 'online' || !this.history.length) return;
+    this.reviewFrames = this.history.map((snap) => ({
+      board: cloneBoard(snap.board),
+      turn: snap.turn,
+      lastMove: snap.lastMove || null,
+      lastMoveText: snap.lastMoveText || ''
+    }));
+    this.reviewFrames.push({
+      board: cloneBoard(this.board),
+      turn: this.data.turn,
+      lastMove: this.lastMove || null,
+      lastMoveText: this.data.lastMoveText || ''
+    });
+    const total = this.reviewFrames.length - 1;
+    this.setData({ reviewMode: true, reviewIndex: total, reviewTotal: total });
+    this._applyReviewFrame(total);
+    wx.showToast({ title: '已进入复盘，可点上一步/下一步回看', icon: 'none', duration: 2000 });
+  },
+
+  _applyReviewFrame(idx) {
+    const frame = this.reviewFrames && this.reviewFrames[idx];
+    if (!frame) return;
+    this.board = cloneBoard(frame.board);
+    this.lastMove = frame.lastMove;
+    this.selected = null;
+    this.legalTargets = [];
+    this.hintMove = null;
+    this.setData({
+      reviewIndex: idx,
+      turn: frame.turn,
+      stepCount: idx,
+      lastMoveText: frame.lastMoveText || ''
+    });
+    this._refreshView();
+  },
+
+  onReviewPrev() {
+    if (!this.data.reviewMode) return;
+    if (this.data.reviewIndex <= 0) {
+      wx.showToast({ title: '已回到开局第一步', icon: 'none' });
+      return;
+    }
+    this._applyReviewFrame(this.data.reviewIndex - 1);
+  },
+
+  onReviewNext() {
+    if (!this.data.reviewMode) return;
+    if (this.data.reviewIndex >= this.data.reviewTotal) {
+      wx.showToast({ title: '已是最后一步', icon: 'none' });
+      return;
+    }
+    this._applyReviewFrame(this.data.reviewIndex + 1);
+  },
+
+  onReviewJump() {
+    if (!this.data.reviewMode) return;
+    const target = this.data.reviewIndex === 0 ? this.data.reviewTotal : 0;
+    this._applyReviewFrame(target);
+  },
+
   onRestart() {
     if (this._aiTimer) clearTimeout(this._aiTimer);
     if (this._animStartTimer) clearTimeout(this._animStartTimer);
@@ -513,6 +590,7 @@ Page({
     }
     this.board = createInitialBoard();
     this.history = [];
+    this.reviewFrames = [];
     this.selected = null;
     this.legalTargets = [];
     this.lastMove = null;
@@ -526,7 +604,10 @@ Page({
       movingPiece: null,
       gameOver: false,
       winnerText: '',
-      aiThinking: false
+      aiThinking: false,
+      reviewMode: false,
+      reviewIndex: 0,
+      reviewTotal: 0
     });
     this._refreshView();
     if (this.data.mode === 'ai' && this.data.mySide === 'b') {

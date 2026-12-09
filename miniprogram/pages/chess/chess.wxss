@@ -313,6 +313,19 @@
   box-shadow: 0 6rpx 16rpx rgba(31, 110, 92, 0.2);
 }
 
+.review-bar {
+  gap: 10rpx;
+}
+
+.review-bar .ctrl-btn {
+  font-size: 28rpx;
+  padding: 0 6rpx;
+}
+
+.ctrl-btn.is-disabled {
+  opacity: 0.42;
+}
+
 .font-xlarge .status-main { font-size: 42rpx; }
 .font-xlarge .ctrl-btn { font-size: 36rpx; min-height: 104rpx; }
 .font-xlarge .piece-char { font-size: 40rpx; }

@@ -45,9 +45,16 @@
     </view>
   </view>
 
-  <view wx:if="{{mode !== 'online'}}" class="ctrl-bar">
+  <view wx:if="{{reviewMode}}" class="ctrl-bar review-bar">
+    <button class="ctrl-btn btn-soft {{reviewIndex <= 0 ? 'is-disabled' : ''}}" bindtap="onReviewPrev">上一步</button>
+    <button class="ctrl-btn btn-soft {{reviewIndex >= reviewTotal ? 'is-disabled' : ''}}" bindtap="onReviewNext">下一步</button>
+    <button class="ctrl-btn btn-soft" bindtap="onReviewJump">{{reviewIndex === 0 ? '看终局' : '从头看'}}</button>
+    <button class="ctrl-btn btn-main" bindtap="onRestart">再来一局</button>
+  </view>
+  <view wx:elif="{{mode !== 'online'}}" class="ctrl-bar">
     <button class="ctrl-btn btn-soft" bindtap="onUndo">悔棋</button>
-    <button class="ctrl-btn btn-soft" bindtap="onHint">提示</button>
+    <button wx:if="{{gameOver}}" class="ctrl-btn btn-soft" bindtap="onEnterReview">复盘</button>
+    <button wx:else class="ctrl-btn btn-soft" bindtap="onHint">提示</button>
     <button class="ctrl-btn btn-main" bindtap="onRestart">重开</button>
   </view>
   <view wx:else class="ctrl-bar">
