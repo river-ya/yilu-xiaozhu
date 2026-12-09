@@ -326,6 +326,10 @@
   opacity: 0.42;
 }
 
+.font-xlarge .mode-tag { font-size: 30rpx; }
+.font-xlarge .step-tag { font-size: 30rpx; }
 .font-xlarge .status-main { font-size: 42rpx; }
-.font-xlarge .ctrl-btn { font-size: 36rpx; min-height: 104rpx; }
+.font-xlarge .last-move-bar { font-size: 32rpx; }
+.font-xlarge .ctrl-btn { font-size: 36rpx; min-height: 98rpx; }
+.font-xlarge .review-bar .ctrl-btn { font-size: 31rpx; }
 .font-xlarge .piece-char { font-size: 40rpx; }

@@ -64,6 +64,7 @@ Page({
     recording: false,
     recordSec: 0,
     polishing: false,
+    canRevertPolish: false,
     playingAudioKey: '',
     readingTts: false,
     diaries: [],
@@ -295,6 +296,7 @@ Page({
   // 封面 -> 选心情
   onStartNew() {
     this._stopAllAudio();
+    this.polishStack = [];
     this.setData({
       step: 'mood',
       editingId: '',
@@ -303,7 +305,8 @@ Page({
       content: '',
       images: [],
       audioPath: '',
-      audioDuration: 0
+      audioDuration: 0,
+      canRevertPolish: false
     });
   },
 
@@ -432,7 +435,8 @@ Page({
 
   async onPolishText() {
     if (this.data.polishing) return;
-    const text = this.data.content.trim();
+    const rawContent = this.data.content || '';
+    const text = rawContent.trim();
     if (!text) {
       wx.showToast({ title: '先写几句话再润色', icon: 'none' });
       return;
@@ -441,14 +445,29 @@ Page({
     try {
       const res = await callAIGateway('polish_diary', { text, mood: this.data.selectedMood });
       if (res.text) {
-        this.setData({ content: res.text });
-        wx.showToast({ title: '已润色', icon: 'success' });
+        if (!Array.isArray(this.polishStack)) this.polishStack = [];
+        this.polishStack.push(rawContent);
+        this.setData({
+          content: res.text,
+          canRevertPolish: this.polishStack.length > 0
+        });
+        wx.showToast({ title: '已润色，点「撤回」可恢复原文', icon: 'none', duration: 2200 });
       }
     } catch (err) {
-      wx.showToast({ title: '润色失败', icon: 'none' });
+      wx.showToast({ title: '润色失败，请稍后重试', icon: 'none' });
     } finally {
       this.setData({ polishing: false });
     }
+  },
+
+  onRevertPolish() {
+    if (!Array.isArray(this.polishStack) || !this.polishStack.length) return;
+    const prev = this.polishStack.pop();
+    this.setData({
+      content: prev,
+      canRevertPolish: this.polishStack.length > 0
+    });
+    wx.showToast({ title: '已恢复润色前原文', icon: 'none' });
   },
 
   onSaveDiary() {
@@ -474,8 +493,9 @@ Page({
     });
 
     this._stopAllAudio();
+    this.polishStack = [];
     this._loadData();
-    this.setData({ step: 'cover', editingId: '' });
+    this.setData({ step: 'cover', editingId: '', canRevertPolish: false });
     wx.showToast({ title: '已保存', icon: 'success' });
   },
 
@@ -492,6 +512,7 @@ Page({
     const item = this.data.currentDetail;
     if (!item) return;
     this._stopAllAudio();
+    this.polishStack = [];
     const lines = String(item.content || '').split('\n');
     const title = lines.length > 1 && lines[0].length <= 24 ? lines[0] : '';
     const body = title ? lines.slice(1).join('\n') : (item.content || '');
@@ -503,6 +524,7 @@ Page({
       images: Array.isArray(item.images) ? item.images.slice() : [],
       audioPath: item.audioPath || '',
       audioDuration: item.audioDuration || 0,
+      canRevertPolish: false,
       step: 'write'
     });
   },

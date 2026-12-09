@@ -188,3 +188,14 @@
 .review-bar { gap: 10rpx; }
 .review-bar .ctrl-btn { font-size: 28rpx; padding: 0 6rpx; }
 .ctrl-btn.is-disabled { opacity: 0.42; }
+
+.font-xlarge .nav-link { font-size: 36rpx; }
+.font-xlarge .nav-center { font-size: 40rpx; }
+.font-xlarge .nav-step { font-size: 30rpx; }
+.font-xlarge .mode-tag { font-size: 28rpx; }
+.font-xlarge .status-txt { font-size: 38rpx; }
+.font-xlarge .code-lbl { font-size: 30rpx; }
+.font-xlarge .code-num { font-size: 44rpx; }
+.font-xlarge .share-btn { font-size: 30rpx; }
+.font-xlarge .ctrl-btn { font-size: 36rpx; min-height: 96rpx; }
+.font-xlarge .review-bar .ctrl-btn { font-size: 31rpx; }

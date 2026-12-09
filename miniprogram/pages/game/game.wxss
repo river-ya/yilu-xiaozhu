@@ -319,7 +319,19 @@
 
 .join-btn.is-busy { opacity: 0.6; }
 
-.font-xlarge .page-title { font-size: 50rpx; }
+.font-xlarge .page-title { font-size: 52rpx; }
+.font-xlarge .sub-page-title { font-size: 42rpx; }
+.font-xlarge .back-link { font-size: 36rpx; }
+.font-xlarge .font-pill { font-size: 30rpx; }
+.font-xlarge .group-title { font-size: 32rpx; }
+.font-xlarge .tile-name { font-size: 42rpx; }
+.font-xlarge .tile-sub { font-size: 30rpx; }
 .font-xlarge .hero-title { font-size: 44rpx; }
+.font-xlarge .hero-sub { font-size: 30rpx; }
+.font-xlarge .seg-item { font-size: 33rpx; height: 74rpx; }
+.font-xlarge .primary-bar { font-size: 38rpx; height: 98rpx; }
 .font-xlarge .pk-name { font-size: 40rpx; }
-.font-xlarge .seg-item { font-size: 34rpx; }
+.font-xlarge .pk-sub { font-size: 29rpx; }
+.font-xlarge .pk-go { font-size: 32rpx; }
+.font-xlarge .room-input { font-size: 34rpx; }
+.font-xlarge .join-btn { font-size: 32rpx; }

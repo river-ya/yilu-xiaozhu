@@ -27,16 +27,23 @@
       </view>
     </view>
 
-    <view class="group-title mt-28">文字健脑</view>
-    <view class="wide-tile" bindtap="onOpenIdiomFill" hover-class="tile-hover">
-      <view class="tile-icon bg-blue">
-        <image class="ico" src="/assets/icons/idiom-fill.png" mode="aspectFit" />
+    <view class="group-title mt-28">思维健脑</view>
+    <view class="grid-2">
+      <view class="tile" bindtap="onOpenIdiomFill" hover-class="tile-hover">
+        <view class="tile-icon bg-blue">
+          <image class="ico" src="/assets/icons/idiom-fill.png" mode="aspectFit" />
+        </view>
+        <view class="tile-name">成语填字</view>
+        <view class="tile-sub">120 关点选通关</view>
       </view>
-      <view class="wide-info">
-        <view class="wide-name">成语填字</view>
-        <view class="wide-sub">120 关纵横成语 · 点选汉字轻松通关</view>
+
+      <view class="tile" bindtap="onOpenHanoi" hover-class="tile-hover">
+        <view class="tile-icon bg-green">
+          <image class="ico" src="/assets/icons/hanoi.png" mode="aspectFit" />
+        </view>
+        <view class="tile-name">汉诺塔</view>
+        <view class="tile-sub">经典移动圆盘</view>
       </view>
-      <view class="wide-go">进入 ›</view>
     </view>
   </block>
 

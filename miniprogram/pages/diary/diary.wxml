@@ -270,6 +270,9 @@
           <view class="tb-btn" bindtap="onPolishText">
             <text>{{polishing ? '润色中' : '润色'}}</text>
           </view>
+          <view wx:if="{{canRevertPolish}}" class="tb-btn is-revert" bindtap="onRevertPolish">
+            <text>撤回</text>
+          </view>
         </view>
         <view class="word-count">共 {{content.length}} 字</view>
       </view>

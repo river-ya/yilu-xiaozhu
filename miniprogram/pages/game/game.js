@@ -35,6 +35,7 @@ Page({
   onOpenChessLobby() { this.setData({ view: 'chess', playerSide: 'first', roomCodeInput: '' }); },
   onOpenGomokuLobby() { this.setData({ view: 'gomoku', playerSide: 'first', roomCodeInput: '' }); },
   onOpenIdiomFill() { wx.navigateTo({ url: '/pages/idiom-fill/idiom-fill' }); },
+  onOpenHanoi() { wx.navigateTo({ url: '/pages/hanoi/hanoi' }); },
 
   onSelectLevel(e) {
     const level = e.currentTarget.dataset.level;

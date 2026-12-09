@@ -199,3 +199,14 @@
   align-items: center;
   justify-content: center;
 }
+
+.font-xlarge .nav-link { font-size: 36rpx; }
+.font-xlarge .nav-center { font-size: 40rpx; }
+.font-xlarge .nav-switch { font-size: 30rpx; }
+.font-xlarge .tile-ch { font-size: 54rpx; }
+.font-xlarge .pick-tip { font-size: 33rpx; }
+.font-xlarge .hint-btn { font-size: 30rpx; }
+.font-xlarge .opt-btn { font-size: 54rpx; }
+.font-xlarge .win-badge { font-size: 30rpx; }
+.font-xlarge .meaning-item { font-size: 33rpx; }
+.font-xlarge .next-btn { font-size: 38rpx; height: 100rpx; }

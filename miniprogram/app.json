@@ -6,6 +6,7 @@
     "pages/chess/chess",
     "pages/gomoku/gomoku",
     "pages/idiom-fill/idiom-fill",
+    "pages/hanoi/hanoi",
     "pages/notice/notice",
     "pages/reader/reader",
     "pages/policy/policy",

@@ -1,0 +1,140 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- ==================== 第 1 屏：清晰玩法规则 + 难度选择 ==================== -->
+  <block wx:if="{{step === 'intro'}}">
+    <view class="top-nav">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">汉诺塔</view>
+      <view class="nav-placeholder"></view>
+    </view>
+
+    <view class="rules-card">
+      <view class="rules-head">
+        <text class="rules-title">玩法规则（三步看懂）</text>
+        <text class="rules-badge">经典益智</text>
+      </view>
+
+      <!-- 直观图示：左柱 -> 右柱 -->
+      <view class="demo-row">
+        <view class="demo-peg">
+          <view class="demo-stack">
+            <view
+              wx:for="{{demoDiscs}}"
+              wx:key="size"
+              class="demo-disc"
+              style="width: {{item.widthPct}}%; background-color: {{item.color}};"
+            >{{item.size}}</view>
+          </view>
+          <view class="demo-base"></view>
+          <text class="demo-lbl">左柱（起点）</text>
+        </view>
+        <view class="demo-arrow">全部移到 →</view>
+        <view class="demo-peg">
+          <view class="demo-stack is-goal-box">
+            <text class="goal-mark">目标</text>
+          </view>
+          <view class="demo-base is-goal-base"></view>
+          <text class="demo-lbl is-goal-lbl">右柱（终点）</text>
+        </view>
+      </view>
+
+      <view class="rule-list">
+        <view class="rule-item">
+          <text class="rule-num">1</text>
+          <text class="rule-txt">目标：把左侧柱子上的所有圆盘，全部移到最右侧柱子。</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">2</text>
+          <text class="rule-txt">操作：每次只能移动最上面的 1 个圆盘（先点柱子拿起，再点另一根柱子放下）。</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-num">3</text>
+          <text class="rule-txt">限制：大圆盘不能压在小圆盘上面（数字大的不能放在数字小的上面）。</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-label">选择层数</view>
+    <view class="level-grid">
+      <view
+        wx:for="{{levels}}"
+        wx:key="count"
+        class="level-card {{discCount === item.count ? 'is-on' : ''}}"
+        data-count="{{item.count}}"
+        bindtap="onSelectLevel"
+      >
+        <view class="level-name">{{item.name}}</view>
+        <view class="level-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="start-btn" bindtap="onStartGame" hover-class="btn-hover">开始挑战</view>
+  </block>
+
+  <!-- ==================== 第 2 屏：单屏对局盘面 ==================== -->
+  <block wx:else>
+    <view class="top-nav">
+      <view class="nav-link" bindtap="onBack">‹ 选层</view>
+      <view class="nav-center">{{levelName}}</view>
+      <view class="rule-pill" bindtap="onOpenRules">规则</view>
+    </view>
+
+    <view class="status-card">
+      <view class="stat-row">
+        <view class="stat-box">
+          <text class="stat-lbl">已走步数</text>
+          <text class="stat-val">{{moves}}</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-box">
+          <text class="stat-lbl">最少步数</text>
+          <text class="stat-val is-muted">{{minSteps}}</text>
+        </view>
+      </view>
+      <view class="status-tip {{won ? 'is-win' : ''}}">{{statusText}}</view>
+    </view>
+
+    <!-- 三柱汉诺塔操作台 -->
+    <view class="stage-card">
+      <view class="pegs-row">
+        <view
+          wx:for="{{pegsView}}"
+          wx:key="index"
+          class="peg-col {{item.isSelected ? 'is-selected' : ''}} {{item.isHintFrom ? 'is-hint-from' : ''}} {{item.isHintTo ? 'is-hint-to' : ''}}"
+          data-peg="{{item.index}}"
+          bindtap="onTapPeg"
+        >
+          <view class="peg-badge-slot">
+            <text wx:if="{{item.isHintFrom}}" class="peg-badge badge-from">拿起</text>
+            <text wx:elif="{{item.isHintTo}}" class="peg-badge badge-to">放这里</text>
+            <text wx:elif="{{item.isSelected}}" class="peg-badge badge-sel">已拿起</text>
+            <text wx:elif="{{item.isTarget}}" class="peg-badge badge-goal">目标</text>
+          </view>
+
+          <view class="peg-area">
+            <view class="peg-rod"></view>
+            <view class="disc-stack">
+              <view
+                wx:for="{{item.discs}}"
+                wx:for-item="disc"
+                wx:key="size"
+                class="disc {{disc.lifted ? 'is-lifted' : ''}}"
+                style="width: {{disc.widthPct}}%; background-color: {{disc.color}};"
+              >
+                <text class="disc-num">{{disc.size}}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="peg-base {{item.isTarget ? 'is-target-base' : ''}}"></view>
+          <view class="peg-name {{item.isTarget ? 'is-target-name' : ''}}">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="ctrl-bar">
+      <button class="ctrl-btn btn-soft" bindtap="onUndo">悔棋</button>
+      <button class="ctrl-btn btn-soft" bindtap="onHint">提示一步</button>
+      <button class="ctrl-btn btn-main" bindtap="onRestart">重新开始</button>
+    </view>
+  </block>
+</view>

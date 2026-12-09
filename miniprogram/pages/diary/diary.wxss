@@ -448,7 +448,7 @@
 .tb-left {
   display: flex;
   align-items: center;
-  gap: 18rpx;
+  gap: 12rpx;
 }
 
 .tb-btn {
@@ -459,13 +459,18 @@
   font-weight: 600;
   color: #3B4642;
   background-color: #F4F6F5;
-  padding: 12rpx 22rpx;
+  padding: 12rpx 20rpx;
   border-radius: 30rpx;
 }
 
 .tb-btn.is-rec {
   background-color: #C54B3A;
   color: #FFFFFF;
+}
+
+.tb-btn.is-revert {
+  background-color: #FDF3E7;
+  color: #B46A1A;
 }
 
 .tb-icon {
