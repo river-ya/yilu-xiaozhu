@@ -1,0 +1,94 @@
+<view class="chess-page {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <nav-header
+    fontScale="{{fontScale}}"
+    bind:togglefont="onToggleFont"
+  />
+
+  <!-- 顶部状态与房间信息栏 -->
+  <view class="status-card">
+    <view class="status-top">
+      <text class="mode-tag">{{modeLabel}}</text>
+      <text class="step-tag">第 {{stepCount}} 步</text>
+    </view>
+    <view class="status-main {{inCheck ? 'is-check' : ''}} {{gameOver ? 'is-over' : ''}}">
+      {{statusText}}
+    </view>
+    <view wx:if="{{lastMoveText}}" class="last-move-bar">
+      刚走：{{lastMoveText}}
+    </view>
+
+    <!-- 联机等待条 -->
+    <view wx:if="{{mode === 'online' && roomStatus === 'waiting'}}" class="room-share-row">
+      <view class="room-code-box" bindtap="onCopyRoomCode">
+        <text class="code-label">房间号</text>
+        <text class="code-num">{{roomCode}}</text>
+        <text class="code-copy">点此复制</text>
+      </view>
+      <button class="share-friend-btn" open-type="share">转发微信好友</button>
+    </view>
+  </view>
+
+  <!-- 高清梨花木纹象棋棋盘 -->
+  <view class="board-shell">
+    <view class="board-box">
+      <image class="board-bg" src="/assets/icons/chess-board.png" mode="scaleToFill" />
+
+      <view class="board-grid">
+        <view
+          wx:for="{{cells}}"
+          wx:key="key"
+          class="cell"
+          data-r="{{item.r}}"
+          data-c="{{item.c}}"
+          bindtap="onTapCell"
+        >
+          <!-- 上一步起点醒目圆点 + 虚框 -->
+          <view wx:if="{{item.isLastFrom}}" class="last-from-mark">
+            <view class="last-from-dot"></view>
+          </view>
+          <!-- 走法提示标记 -->
+          <view wx:if="{{item.isHintFrom || item.isHintTo}}" class="hint-ring"></view>
+
+          <!-- 可落子圆点 -->
+          <view wx:if="{{item.canMove}}" class="move-dot"></view>
+
+          <!-- 立体大字棋子（滑行期间隐藏原起点位置，避免分身） -->
+          <view
+            wx:if="{{item.piece && !item.hiddenByAnim}}"
+            class="piece {{item.side === 'r' ? 'piece-red' : 'piece-black'}} {{item.selected ? 'is-selected' : ''}} {{item.canCapture ? 'is-target' : ''}} {{item.isLastTo ? 'is-last-to' : ''}}"
+          >
+            <view class="piece-inner">
+              <text class="piece-char">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 棋子滑行动画浮层 -->
+      <view
+        wx:if="{{movingPiece}}"
+        class="moving-piece-wrap {{movingActive ? 'is-animating' : ''}}"
+        style="left: {{movingPiece.vc * 11.1111}}%; top: {{movingPiece.vr * 10}}%;"
+      >
+        <view class="piece moving-piece {{movingPiece.side === 'r' ? 'piece-red' : 'piece-black'}}">
+          <view class="piece-inner">
+            <text class="piece-char">{{movingPiece.label}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部适老化操作栏 -->
+  <view wx:if="{{mode !== 'online'}}" class="ctrl-bar">
+    <button class="ctrl-btn btn-soft" bindtap="onUndo">悔棋</button>
+    <button class="ctrl-btn btn-soft" bindtap="onHint">提示一步</button>
+    <button class="ctrl-btn btn-main" bindtap="onRestart">重新开局</button>
+  </view>
+
+  <view wx:else class="ctrl-bar">
+    <button class="ctrl-btn btn-soft" open-type="share">邀请好友</button>
+    <button wx:if="{{!gameOver}}" class="ctrl-btn btn-soft" bindtap="onOnlineResign">认输</button>
+    <button class="ctrl-btn btn-main" bindtap="onRestart">再来一局</button>
+  </view>
+</view>

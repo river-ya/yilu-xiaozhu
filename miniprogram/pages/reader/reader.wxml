@@ -1,0 +1,76 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 屏 1：直接拍图/选图 -->
+  <block wx:if="{{step === 'pick'}}">
+    <view class="top-nav pure-white">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">拍照识字</view>
+      <view class="nav-link" bindtap="onToggleFont">{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</view>
+    </view>
+
+    <!-- 未选照片时的极简大留白 -->
+    <view wx:if="{{!imagePath}}" class="pick-stage">
+      <view class="cam-hero">
+        <image class="cam-hero-icon" src="/assets/icons/camera.png" mode="aspectFit" />
+      </view>
+      <view class="stage-heading">拍张照片，帮您读重点</view>
+      <view class="stage-sub">药盒、说明书、通知单自动识别，无需分类</view>
+
+      <view class="pick-actions">
+        <view class="dark-pill-btn" data-source="camera" bindtap="onChoosePhoto" hover-class="btn-hover">
+          马上拍照
+        </view>
+        <view class="outline-pill-btn" data-source="album" bindtap="onChoosePhoto" hover-class="btn-hover">
+          从相册选择
+        </view>
+      </view>
+    </view>
+
+    <!-- 已选照片：居中大图预览 + 一键识别 -->
+    <view wx:else class="preview-stage">
+      <view class="preview-frame">
+        <image class="preview-img" src="{{imagePath}}" mode="aspectFit" />
+      </view>
+
+      <view class="preview-foot">
+        <view class="re-pick-btn" bindtap="onClearPhoto">重选照片</view>
+        <button
+          class="go-read-btn {{loading ? 'is-busy' : ''}}"
+          disabled="{{loading}}"
+          bindtap="onReadImage"
+        >
+          {{loading ? '正在识别…' : '开始识别'}}
+        </button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 屏 2：纯净大字结果屏 -->
+  <block wx:elif="{{step === 'result'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">{{resultTitle}}</view>
+      <view class="nav-link" bindtap="onToggleFont">{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</view>
+    </view>
+
+    <scroll-view class="result-scroll" scroll-y="true">
+      <view class="result-inner">
+        <text class="result-text" user-select="true">{{resultText}}</text>
+        <view class="result-note">{{disclaimer}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="result-foot">
+      <view class="rf-btn rf-soft {{playing ? 'is-playing' : ''}}" bindtap="onToggleRead">
+        <image class="rf-icon" src="{{playing ? '/assets/icons/stop-white.png' : '/assets/icons/speaker.png'}}" mode="aspectFit" />
+        <text>{{playing ? '停止' : '朗读'}}</text>
+      </view>
+      <view class="rf-btn rf-main" bindtap="onCopyResult">
+        <image class="rf-icon" src="/assets/icons/copy-white.png" mode="aspectFit" />
+        <text>复制全文</text>
+      </view>
+      <view class="rf-btn rf-soft" bindtap="onPickAgain">
+        <text>再拍一张</text>
+      </view>
+    </view>
+  </block>
+</view>

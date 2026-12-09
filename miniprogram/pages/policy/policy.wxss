@@ -1,0 +1,194 @@
+.screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+.top-nav {
+  height: 92rpx;
+  padding: 0 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.top-nav.pure-white { background-color: #FFFFFF; }
+.top-nav.border-b { border-bottom: 1rpx solid #EEF1F0; }
+
+.nav-link {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1A2421;
+  min-width: 100rpx;
+}
+
+.nav-center {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1A2421;
+}
+
+.photo-chip {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #B5652E;
+  background-color: #FBF2EB;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+.chip-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.ask-stage {
+  flex: 1;
+  height: 0;
+  padding: 24rpx 32rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.topic-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #EEF1F0;
+  flex-shrink: 0;
+}
+
+.topic-pill {
+  font-size: 28rpx;
+  color: #2B3632;
+  background-color: #F6F7F6;
+  padding: 16rpx 22rpx;
+  border-radius: 18rpx;
+}
+
+.pill-hover { background-color: #EBF4F1; }
+
+.clean-area {
+  flex: 1;
+  width: 100%;
+  height: 0;
+  padding-top: 22rpx;
+  font-size: 36rpx;
+  line-height: 1.75;
+  color: #1A2421;
+}
+
+.ph-light { color: #A6B0AC; }
+
+.attached-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 18rpx;
+  background-color: #F6F7F6;
+  margin-bottom: 16rpx;
+  flex-shrink: 0;
+}
+
+.attached-thumb {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 12rpx;
+}
+
+.attached-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1F6E5C;
+  font-weight: 600;
+}
+
+.attached-del {
+  font-size: 26rpx;
+  color: #A84434;
+  padding: 8rpx 14rpx;
+}
+
+.ask-foot {
+  padding-top: 12rpx;
+  flex-shrink: 0;
+}
+
+/* 屏 2：结果 */
+.result-scroll {
+  flex: 1;
+  height: 0;
+  width: 100%;
+}
+
+.result-inner {
+  padding: 36rpx 36rpx 48rpx;
+}
+
+.result-text {
+  display: block;
+  font-size: 38rpx;
+  line-height: 1.85;
+  color: #1A2421;
+  white-space: pre-wrap;
+}
+
+.result-note {
+  margin-top: 36rpx;
+  font-size: 26rpx;
+  color: #939E99;
+  line-height: 1.6;
+}
+
+.result-foot {
+  padding: 18rpx 24rpx 28rpx;
+  border-top: 1rpx solid #EEF1F0;
+  display: flex;
+  gap: 14rpx;
+  flex-shrink: 0;
+}
+
+.rf-btn {
+  flex: 1;
+  height: 92rpx;
+  border-radius: 46rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.rf-soft {
+  background-color: #F4F6F5;
+  color: #1A2421;
+}
+
+.rf-soft.is-playing {
+  background-color: #C54B3A;
+  color: #FFFFFF;
+}
+
+.rf-main {
+  flex: 1.35;
+  background-color: #1F6E5C;
+  color: #FFFFFF;
+}
+
+.rf-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.font-xlarge .topic-pill { font-size: 34rpx; }
+.font-xlarge .clean-area { font-size: 44rpx; }
+.font-xlarge .result-text { font-size: 46rpx; }

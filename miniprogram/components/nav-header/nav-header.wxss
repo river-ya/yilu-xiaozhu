@@ -1,0 +1,100 @@
+.nav-wrap {
+  margin-bottom: 24rpx;
+}
+
+.nav-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.back-btn,
+.font-btn {
+  min-height: 76rpx;
+  padding: 0 26rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.back-btn {
+  background-color: #FFFFFF;
+  color: #1A2421;
+  border: 1rpx solid rgba(31, 56, 49, 0.1);
+  box-shadow: 0 4rpx 14rpx rgba(24, 42, 36, 0.04);
+}
+
+.back-arrow {
+  margin-right: 8rpx;
+  font-size: 42rpx;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+.back-btn-hover {
+  background-color: #EDF1EF;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.brand-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background-color: #1F6E5C;
+}
+
+.brand-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F6E5C;
+  letter-spacing: 2rpx;
+}
+
+.font-btn {
+  background-color: #FFFFFF;
+  color: #1F6E5C;
+  border: 1rpx solid #CBE2DA;
+  box-shadow: 0 4rpx 14rpx rgba(24, 42, 36, 0.04);
+  gap: 8rpx;
+}
+
+.font-badge {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.font-btn-hover {
+  background-color: #EBF4F1;
+}
+
+.nav-title {
+  margin-top: 24rpx;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A2421;
+  line-height: 1.3;
+  letter-spacing: 1rpx;
+}
+
+.is-xlarge .back-btn,
+.is-xlarge .font-btn {
+  font-size: 38rpx;
+  min-height: 88rpx;
+}
+
+.is-xlarge .brand-text {
+  font-size: 36rpx;
+}
+
+.is-xlarge .nav-title {
+  font-size: 54rpx;
+}

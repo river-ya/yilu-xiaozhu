@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "voice-btn": "/components/voice-btn/voice-btn"
+  },
+  "navigationBarTitleText": "语音写通知",
+  "disableScroll": true
+}

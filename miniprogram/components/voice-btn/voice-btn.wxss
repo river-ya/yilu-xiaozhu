@@ -1,0 +1,72 @@
+.voice-box {
+  width: 100%;
+}
+
+.voice-main-btn {
+  width: 100%;
+  min-height: 118rpx;
+  padding: 22rpx 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #247B67 0%, #1B6050 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18rpx;
+  box-shadow: 0 10rpx 24rpx rgba(31, 110, 92, 0.22);
+}
+
+.voice-main-btn.is-recording {
+  background: linear-gradient(135deg, #D15747 0%, #B83F30 100%);
+  box-shadow: 0 10rpx 24rpx rgba(184, 63, 48, 0.28);
+}
+
+.voice-main-btn.is-disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.voice-icon-img {
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+}
+
+.voice-label {
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 1rpx;
+}
+
+.voice-mode-row {
+  margin-top: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.voice-tip {
+  font-size: 28rpx;
+  color: #6B7873;
+}
+
+.mode-switch {
+  font-size: 28rpx;
+  color: #1F6E5C;
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  background-color: #EBF4F1;
+}
+
+.is-xlarge .voice-label {
+  font-size: 44rpx;
+}
+
+.is-xlarge .voice-tip,
+.is-xlarge .mode-switch {
+  font-size: 34rpx;
+}

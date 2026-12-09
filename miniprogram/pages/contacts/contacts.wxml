@@ -1,0 +1,114 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 屏 1：大字亲情呼叫卡 -->
+  <block wx:if="{{step === 'list'}}">
+    <view class="top-nav">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">亲情呼叫</view>
+      <view class="top-right-btns">
+        <view wx:if="{{contacts.length}}" class="nav-manage" bindtap="onToggleManage">
+          {{manageMode ? '完成' : '管理'}}
+        </view>
+        <view class="nav-add" bindtap="onStartAdd">+ 添加</view>
+      </view>
+    </view>
+
+    <view class="list-stage">
+      <!-- 空状态 -->
+      <view wx:if="{{contacts.length === 0}}" class="empty-card">
+        <view class="empty-ico-box">
+          <image class="empty-ico" src="/assets/icons/phone-color.png" mode="aspectFit" />
+        </view>
+        <view class="empty-title">把常用电话存成大字卡片</view>
+        <view class="empty-sub">点一下直接拨通，不用再翻通讯录</view>
+        <view class="dark-pill-btn" bindtap="onStartAdd">添加第一位家人</view>
+      </view>
+
+      <!-- 2 列大字亲情卡片 -->
+      <scroll-view wx:else class="cards-scroll" scroll-y="true">
+        <view class="contact-grid">
+          <view
+            wx:for="{{contacts}}"
+            wx:key="id"
+            class="contact-card"
+            data-id="{{item.id}}"
+            data-phone="{{item.phone}}"
+            data-name="{{item.name}}"
+            bindtap="onCallCard"
+            hover-class="card-hover"
+          >
+            <view class="cc-top">
+              <text class="cc-rel">{{item.relation}}</text>
+              <text
+                wx:if="{{manageMode}}"
+                class="cc-del"
+                data-id="{{item.id}}"
+                data-name="{{item.name}}"
+                catchtap="onDeleteContact"
+              >
+                删除
+              </text>
+              <image wx:else class="cc-phone-ico" src="/assets/icons/phone-color.png" mode="aspectFit" />
+            </view>
+            <view class="cc-name">{{item.name}}</view>
+            <view class="cc-num">{{item.phone}}</view>
+            <view class="cc-cta">{{manageMode ? '点击修改' : '点击拨打'}}</view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 底部应急热线快捷条 -->
+      <view class="emg-bar">
+        <view class="emg-btn" data-phone="120" data-label="120 急救" bindtap="onCallEmergency">120 急救</view>
+        <view class="emg-btn" data-phone="110" data-label="110 报警" bindtap="onCallEmergency">110 报警</view>
+        <view class="emg-btn" data-phone="96110" data-label="96110 反诈" bindtap="onCallEmergency">96110 反诈</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 屏 2：极简添加/修改联系人 -->
+  <block wx:elif="{{step === 'edit'}}">
+    <view class="top-nav pure-white">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">{{editId ? '修改亲情卡' : '添加亲情卡'}}</view>
+      <view class="nav-link"></view>
+    </view>
+
+    <view class="edit-stage">
+      <view class="edit-heading">选择关系并填写号码</view>
+
+      <view class="rel-row">
+        <view
+          wx:for="{{relations}}"
+          wx:key="*this"
+          class="rel-pill {{formRelation === item ? 'is-on' : ''}}"
+          data-rel="{{item}}"
+          bindtap="onSelectRelation"
+        >
+          {{item}}
+        </view>
+      </view>
+
+      <view class="form-box">
+        <input
+          class="clean-input"
+          value="{{formName}}"
+          placeholder="称呼或姓名，如：大女儿、王医生"
+          placeholder-class="ph-light"
+          maxlength="12"
+          bindinput="onInputName"
+        />
+        <input
+          class="clean-input mt-24"
+          type="number"
+          value="{{formPhone}}"
+          placeholder="手机号码或固定电话"
+          placeholder-class="ph-light"
+          maxlength="18"
+          bindinput="onInputPhone"
+        />
+      </view>
+
+      <view class="dark-pill-btn wide-btn" bindtap="onSaveContact">保存亲情卡</view>
+    </view>
+  </block>
+</view>

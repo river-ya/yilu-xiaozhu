@@ -1,0 +1,87 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 屏 1：粘贴/口述/上传截图 -->
+  <block wx:if="{{step === 'check'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">防诈骗查一查</view>
+      <view class="shot-chip" bindtap="onChooseScreenshot">
+        <image class="chip-ico" src="/assets/icons/camera.png" mode="aspectFit" />
+        <text>传截图</text>
+      </view>
+    </view>
+
+    <view class="check-stage">
+      <view class="sample-list">
+        <view
+          wx:for="{{samples}}"
+          wx:key="*this"
+          class="sample-pill"
+          data-text="{{item}}"
+          bindtap="onPickSample"
+          hover-class="pill-hover"
+        >
+          {{item}}
+        </view>
+      </view>
+
+      <textarea
+        class="clean-area"
+        value="{{inputText}}"
+        placeholder="粘贴可疑短信、微信消息，或简述陌生电话内容…"
+        placeholder-class="ph-light"
+        maxlength="1000"
+        show-confirm-bar="{{false}}"
+        bindinput="onInput"
+      />
+
+      <view wx:if="{{imagePath}}" class="attached-bar">
+        <image class="attached-thumb" src="{{imagePath}}" mode="aspectFill" />
+        <text class="attached-text">已选可疑截图</text>
+        <text class="attached-del" bindtap="onRemoveImage">移除</text>
+      </view>
+
+      <view class="foot-box">
+        <button
+          class="btn-primary {{loading ? 'btn-disabled' : ''}}"
+          disabled="{{loading}}"
+          bindtap="onCheck"
+        >
+          {{loading ? '正在帮您核查…' : '立即查一查'}}
+        </button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 屏 2：风险预警灯 + 拆解结果 -->
+  <block wx:elif="{{step === 'result'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">核查结果</view>
+      <view class="nav-link" bindtap="onToggleFont">{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</view>
+    </view>
+
+    <scroll-view class="result-scroll" scroll-y="true">
+      <view class="result-inner">
+        <view class="risk-banner risk-{{riskLevel}}">
+          <view class="risk-title">{{riskTitle}}</view>
+          <view class="risk-sub">{{riskSub}}</view>
+        </view>
+
+        <text class="result-text" user-select="true">{{resultText}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="result-foot">
+      <view class="rf-btn rf-soft {{playing ? 'is-playing' : ''}}" bindtap="onToggleRead">
+        <image class="rf-icon" src="{{playing ? '/assets/icons/stop-white.png' : '/assets/icons/speaker.png'}}" mode="aspectFit" />
+        <text>{{playing ? '停止' : '朗读'}}</text>
+      </view>
+      <view class="rf-btn rf-warn" bindtap="onCall96110">
+        <text>拨打 96110</text>
+      </view>
+      <view class="rf-btn rf-soft" bindtap="onCheckAnother">
+        <text>再查一条</text>
+      </view>
+    </view>
+  </block>
+</view>

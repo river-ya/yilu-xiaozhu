@@ -1,0 +1,38 @@
+<view class="voice-box {{fontScale === 'xlarge' ? 'is-xlarge' : ''}}">
+  <view
+    class="voice-main-btn {{recording ? 'is-recording' : ''}} {{disabled || recognizing ? 'is-disabled' : ''}}"
+    bindtap="onTapBtn"
+    bindtouchstart="onTouchStart"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <image
+      class="voice-icon-img"
+      src="{{recording ? '/assets/icons/stop-white.png' : '/assets/icons/mic-white.png'}}"
+      mode="aspectFit"
+    />
+    <view class="voice-label">
+      <block wx:if="{{recognizing}}">
+        正在转成文字，请稍候…
+      </block>
+      <block wx:elif="{{recording}}">
+        正在录音 {{seconds}}s · {{mode === 'tap' ? '点击结束' : '松开结束'}}
+      </block>
+      <block wx:elif="{{mode === 'tap'}}">
+        点击开始说话
+      </block>
+      <block wx:else>
+        按住说话
+      </block>
+    </view>
+  </view>
+
+  <view class="voice-mode-row">
+    <text class="voice-tip">
+      {{recording ? '说完后点击停止（单次最长 30 秒）' : '支持普通话与常见方言，自动转文字'}}
+    </text>
+    <view class="mode-switch" bindtap="toggleMode">
+      {{mode === 'tap' ? '切换按住说话' : '切换点击说话'}}
+    </view>
+  </view>
+</view>

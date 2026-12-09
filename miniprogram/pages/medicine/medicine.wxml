@@ -1,0 +1,181 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- ===== 屏 1：今日用药横滑大卡 ===== -->
+  <block wx:if="{{step === 'home'}}">
+    <view class="top-nav">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">吃药提醒</view>
+      <view class="nav-add" bindtap="onStartAdd">+ 添加</view>
+    </view>
+
+    <view class="home-stage">
+      <!-- 空状态大白卡 -->
+      <view wx:if="{{medList.length === 0}}" class="empty-card">
+        <view class="card-date-row">
+          <text class="big-day">{{todayDay}}</text>
+          <text class="ym-text">{{todayYM}}</text>
+        </view>
+        <view class="card-divider"></view>
+        <view class="empty-mid">
+          <view class="empty-title">按时吃药，安心每一天</view>
+          <view class="empty-sub">添加每日用药，支持打卡防重吃与手机响铃</view>
+        </view>
+        <view class="dark-pill-btn" bindtap="onStartAdd" hover-class="btn-hover">
+          添加吃药计划
+        </view>
+      </view>
+
+      <!-- 有计划：横滑大卡（一卡一药，不滚动） -->
+      <block wx:else>
+        <view class="progress-text">
+          今日已服 {{takenCount}} / {{totalCount}} 种
+        </view>
+
+        <swiper class="med-swiper" previous-margin="44rpx" next-margin="44rpx">
+          <swiper-item wx:for="{{medList}}" wx:key="id" class="swiper-item">
+            <view class="med-big-card {{item.taken ? 'is-taken' : ''}}">
+              <view class="med-card-head">
+                <text class="period-chip">{{item.periodLabel}} · {{item.time}}</text>
+                <view
+                  class="del-link"
+                  data-id="{{item.id}}"
+                  data-name="{{item.name}}"
+                  bindtap="onDeleteMedicine"
+                >
+                  删除
+                </view>
+              </view>
+
+              <view class="med-main">
+                <view class="med-title">{{item.name}}</view>
+                <view class="med-dosage">{{item.dosage}}</view>
+                <view wx:if="{{item.note}}" class="med-note">{{item.note}}</view>
+              </view>
+
+              <view class="med-foot">
+                <view
+                  class="take-btn {{item.taken ? 'is-done' : ''}}"
+                  data-id="{{item.id}}"
+                  data-taken="{{item.taken}}"
+                  data-name="{{item.name}}"
+                  bindtap="onToggleTaken"
+                >
+                  {{item.taken ? '✓ 今日 ' + item.takenTime + ' 已服' : '我已吃药'}}
+                </view>
+                <view
+                  class="alarm-link"
+                  data-id="{{item.id}}"
+                  bindtap="onSetPhoneCalendar"
+                >
+                  {{item.calendarSet ? '已开启手机日历每日响铃' : '设为手机日历每日响铃 ›'}}
+                </view>
+              </view>
+            </view>
+          </swiper-item>
+        </swiper>
+
+        <view class="swipe-hint">
+          {{medList.length > 1 ? '左右滑动切换药品 · 遵医嘱服用' : '用药请遵医嘱'}}
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <!-- ===== 屏 2：添加第 1 步（药名与用量） ===== -->
+  <block wx:elif="{{step === 'add1'}}">
+    <view class="top-nav pure-white">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">1 / 2</view>
+      <view class="scan-link" bindtap="onScanMedicineBox">
+        {{scanning ? '识别中…' : '拍药盒'}}
+      </view>
+    </view>
+
+    <view class="step-stage">
+      <view class="step-heading">要记录什么药？</view>
+      <view class="step-sub">可以直接输入，或点右上角拍药盒自动填</view>
+
+      <view class="form-group">
+        <input
+          class="clean-input"
+          value="{{formName}}"
+          placeholder="药品名称，如：降压药"
+          placeholder-class="ph-light"
+          maxlength="30"
+          bindinput="onInputName"
+        />
+        <input
+          class="clean-input mt-28"
+          value="{{formDosage}}"
+          placeholder="每次用量，如：每次 1 片，饭后"
+          placeholder-class="ph-light"
+          maxlength="40"
+          bindinput="onInputDosage"
+        />
+        <input
+          class="clean-input mt-28"
+          value="{{formNote}}"
+          placeholder="备注（选填），如：忌饮酒"
+          placeholder-class="ph-light"
+          maxlength="60"
+          bindinput="onInputNote"
+        />
+      </view>
+
+      <view class="outline-pill-btn" bindtap="onNextToTime" hover-class="btn-hover">
+        下一步
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 屏 3：添加第 2 步（支持多选时段 + 自定义时间） ===== -->
+  <block wx:elif="{{step === 'add2'}}">
+    <view class="top-nav pure-white">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">2 / 2</view>
+      <view class="nav-link"></view>
+    </view>
+
+    <view class="step-stage">
+      <view class="step-heading">每天什么时候吃？</view>
+      <view class="step-sub">{{formName}} · 可多选时段或自定义时间</view>
+
+      <view class="period-grid">
+        <view
+          wx:for="{{periodSlots}}"
+          wx:key="id"
+          class="period-circle {{item.selected ? 'is-selected' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onToggleSlot"
+        >
+          <text wx:if="{{item.selected}}" class="slot-check">✓</text>
+          <text class="pc-label">{{item.label}}</text>
+          <picker
+            mode="time"
+            value="{{item.time}}"
+            data-id="{{item.id}}"
+            catchtap="noop"
+            bindchange="onSlotTimeChange"
+          >
+            <view class="pc-time-chip">{{item.time}} ▾</view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 自定义时间区 -->
+      <view class="custom-area">
+        <view wx:for="{{customTimes}}" wx:key="*this" class="custom-pill">
+          <text>{{item}}</text>
+          <text class="custom-del" data-time="{{item}}" bindtap="onRemoveCustomTime">×</text>
+        </view>
+
+        <picker mode="time" value="{{customPickerVal}}" bindchange="onAddCustomTime">
+          <view class="custom-add-pill">+ 自定义时间</view>
+        </picker>
+      </view>
+
+      <view class="dark-pill-btn wide-btn" bindtap="onSaveMedicine" hover-class="btn-hover">
+        完成添加
+      </view>
+    </view>
+  </block>
+</view>

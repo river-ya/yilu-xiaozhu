@@ -1,0 +1,152 @@
+/**
+ * 益路小助 - 全局温润素雅适老设计系统
+ * 底色：清润纸白 #F5F6F3 | 卡片：纯白 #FFFFFF | 主色：松烟青 #1F6E5C | 辅色：暖陶 #B5652E
+ * 墨色：#1A2421 / #56635E / #87938E（正文对比度 > 12:1，清晰护眼不花哨）
+ */
+
+page {
+  width: 100%;
+  height: 100%;
+  background-color: #F6F7F8;
+  color: #1A2421;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 36rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, button, textarea, input, image {
+  box-sizing: border-box;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  padding: 20rpx 32rpx 84rpx;
+  background-color: #F5F6F3;
+}
+
+.page-wrap.font-xlarge {
+  font-size: 44rpx;
+  line-height: 1.7;
+}
+
+/* 干净优雅的白色卡片 */
+.card {
+  background-color: #FFFFFF;
+  border: 1rpx solid rgba(31, 56, 49, 0.06);
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(24, 42, 36, 0.045);
+}
+
+/* 克制温和的提示条 */
+.notice-banner {
+  background-color: #FBF6EE;
+  border: 1rpx solid #EFE2CE;
+  border-radius: 18rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+  color: #7A5428;
+  font-size: 30rpx;
+  line-height: 1.55;
+}
+
+.font-xlarge .notice-banner {
+  font-size: 36rpx;
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1A2421;
+  margin-bottom: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.font-xlarge .section-title {
+  font-size: 44rpx;
+}
+
+.helper-text {
+  font-size: 30rpx;
+  color: #56635E;
+  line-height: 1.6;
+}
+
+.font-xlarge .helper-text {
+  font-size: 36rpx;
+}
+
+/* 统一适老化大按钮（高度 >= 100rpx，全站唯一松烟青主色 + 柔和次级按钮） */
+.btn-primary,
+.btn-secondary,
+.btn-outline {
+  width: 100% !important;
+  min-height: 100rpx;
+  line-height: 1.3;
+  padding: 22rpx 32rpx;
+  border-radius: 22rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 1rpx;
+}
+
+.font-xlarge .btn-primary,
+.font-xlarge .btn-secondary,
+.font-xlarge .btn-outline {
+  min-height: 112rpx;
+  font-size: 42rpx;
+}
+
+.btn-primary::after,
+.btn-secondary::after,
+.btn-outline::after {
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #247B67 0%, #1B6050 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(31, 110, 92, 0.22);
+}
+
+.btn-primary:active {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: #EBF4F1;
+  color: #1B6050;
+  border: 1rpx solid #CBE2DA;
+}
+
+.btn-secondary:active {
+  background-color: #DCECE6;
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: #1A2421;
+  border: 2rpx solid #D5DDD9;
+}
+
+.btn-outline:active {
+  background-color: #F0F3F1;
+}
+
+.btn-disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mb-24 { margin-bottom: 24rpx; }

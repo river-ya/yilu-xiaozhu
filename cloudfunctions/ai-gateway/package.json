@@ -1,0 +1,9 @@
+{
+  "name": "ai-gateway",
+  "version": "1.0.0",
+  "description": "益路小助统一AI网关：多国产免费大模型容灾、内容安全审核与去Markdown清洗",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

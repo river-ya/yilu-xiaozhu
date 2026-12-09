@@ -1,0 +1,29 @@
+<view wx:if="{{content}}" class="result-card {{fontScale === 'xlarge' ? 'is-xlarge' : ''}}">
+  <view class="result-head">
+    <view class="result-title">{{title}}</view>
+    <view wx:if="{{isDemo}}" class="demo-badge">示例</view>
+  </view>
+
+  <text class="result-body" user-select="true">{{content}}</text>
+
+  <view class="action-stack">
+    <button class="action-btn btn-read {{playing ? 'is-playing' : ''}}" bindtap="onToggleRead">
+      <image
+        class="btn-icon"
+        src="{{playing ? '/assets/icons/stop-white.png' : '/assets/icons/speaker.png'}}"
+        mode="aspectFit"
+      />
+      <text>{{playing ? '停止朗读' : '语音朗读'}}</text>
+    </button>
+    <button class="action-btn btn-copy" bindtap="onCopyWechat">
+      <image class="btn-icon" src="/assets/icons/copy-white.png" mode="aspectFit" />
+      <text>复制全文</text>
+    </button>
+    <button class="action-btn btn-retry" bindtap="onRetry">
+      <image class="btn-icon" src="/assets/icons/refresh.png" mode="aspectFit" />
+      <text>重新生成</text>
+    </button>
+  </view>
+
+  <view class="disclaimer-box">{{disclaimer}}</view>
+</view>

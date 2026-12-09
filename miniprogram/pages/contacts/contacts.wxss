@@ -1,0 +1,257 @@
+.screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #F6F7F8;
+  overflow: hidden;
+}
+
+.top-nav {
+  height: 92rpx;
+  padding: 0 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.top-nav.pure-white { background-color: #FFFFFF; }
+
+.nav-link {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #181C1F;
+  min-width: 100rpx;
+}
+
+.nav-center {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #181C1F;
+}
+
+.top-right-btns {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.nav-manage {
+  font-size: 28rpx;
+  color: #6B757D;
+  padding: 8rpx 16rpx;
+}
+
+.nav-add {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1F6E5C;
+  background-color: #EBF4F1;
+  padding: 10rpx 22rpx;
+  border-radius: 30rpx;
+}
+
+.list-stage {
+  flex: 1;
+  height: 0;
+  padding: 16rpx 28rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-card {
+  flex: 1;
+  background-color: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 60rpx 44rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.empty-ico-box {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background-color: #EBF5F1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-ico { width: 72rpx; height: 72rpx; }
+.empty-title { margin-top: 32rpx; font-size: 40rpx; font-weight: 700; color: #181C1F; }
+.empty-sub { margin-top: 12rpx; font-size: 28rpx; color: #848E96; margin-bottom: 48rpx; }
+
+.cards-scroll {
+  flex: 1;
+  height: 0;
+  width: 100%;
+  margin-bottom: 18rpx;
+}
+
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 18rpx;
+}
+
+.contact-card {
+  width: 338rpx;
+  background-color: #FFFFFF;
+  border-radius: 26rpx;
+  padding: 26rpx 24rpx;
+  box-shadow: 0 4rpx 18rpx rgba(20, 30, 40, 0.035);
+}
+
+.card-hover { background-color: #EBF5F1; }
+
+.cc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cc-rel {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1F6E5C;
+  background-color: #EBF5F1;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.cc-del {
+  font-size: 24rpx;
+  color: #C24B36;
+  padding: 6rpx 10rpx;
+}
+
+.cc-phone-ico { width: 34rpx; height: 34rpx; }
+
+.cc-name {
+  margin-top: 22rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #181C1F;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-num {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #848E96;
+}
+
+.cc-cta {
+  margin-top: 22rpx;
+  height: 68rpx;
+  border-radius: 34rpx;
+  background-color: #1F6E5C;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emg-bar {
+  display: flex;
+  gap: 14rpx;
+  flex-shrink: 0;
+}
+
+.emg-btn {
+  flex: 1;
+  height: 82rpx;
+  border-radius: 22rpx;
+  background-color: #FFFFFF;
+  color: #C24B36;
+  font-size: 28rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 14rpx rgba(20, 30, 40, 0.03);
+}
+
+/* 屏 2：编辑 */
+.edit-stage {
+  flex: 1;
+  background-color: #FFFFFF;
+  padding: 44rpx 40rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.edit-heading {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #181C1F;
+}
+
+.rel-row {
+  margin-top: 40rpx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14rpx;
+}
+
+.rel-pill {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4A5752;
+  background-color: #F6F7F8;
+  border: 2rpx solid transparent;
+  padding: 12rpx 28rpx;
+  border-radius: 34rpx;
+}
+
+.rel-pill.is-on {
+  background-color: #EBF5F1;
+  border-color: #1F6E5C;
+  color: #1B6050;
+}
+
+.form-box {
+  width: 100%;
+  margin-top: 48rpx;
+}
+
+.clean-input {
+  width: 100%;
+  height: 98rpx;
+  padding: 0 28rpx;
+  border-radius: 24rpx;
+  background-color: #F6F7F8;
+  font-size: 34rpx;
+  color: #181C1F;
+}
+
+.ph-light { color: #9DA6AD; }
+
+.dark-pill-btn {
+  width: 440rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  background-color: #181C1F;
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wide-btn { margin-top: auto; width: 480rpx; }
+
+.font-xlarge .cc-name { font-size: 46rpx; }
+.font-xlarge .clean-input { font-size: 40rpx; }

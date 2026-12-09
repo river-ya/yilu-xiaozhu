@@ -1,0 +1,9 @@
+{
+  "name": "chess-room",
+  "version": "1.0.0",
+  "description": "益路小助 - 中国象棋微信好友联网对弈房间服务",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

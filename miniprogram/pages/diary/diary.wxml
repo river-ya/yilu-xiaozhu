@@ -1,0 +1,337 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- ==================== 第 1 屏：封面横滑画廊 ==================== -->
+  <block wx:if="{{step === 'cover'}}">
+    <view class="top-nav">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">日记本</view>
+      <view class="nav-cal-btn" bindtap="onOpenCalendar">日历</view>
+    </view>
+
+    <view class="cover-stage">
+      <swiper class="card-swiper" previous-margin="48rpx" next-margin="48rpx" circular="{{false}}">
+        <!-- 第一张：今日新建封面卡 -->
+        <swiper-item class="swiper-item">
+          <view class="gallery-card today-card">
+            <view class="card-date-row">
+              <text class="big-day">{{todayDay}}</text>
+              <text class="ym-text">{{todayYM}}</text>
+            </view>
+            <view class="card-divider"></view>
+            <view class="today-mid">
+              <view class="today-poetic">留住平淡日常里的光</view>
+              <view class="today-sub">文字、照片或一段声音，随时记下</view>
+            </view>
+            <view class="today-action" bindtap="onStartNew" hover-class="btn-hover">
+              记录我的今天
+            </view>
+          </view>
+        </swiper-item>
+
+        <!-- 历史日记卡片（左右滑动翻阅） -->
+        <swiper-item wx:for="{{diaries}}" wx:key="id" class="swiper-item">
+          <view class="gallery-card" data-id="{{item.id}}" bindtap="onOpenDetail">
+            <view class="card-date-row">
+              <text class="big-day">{{item.cardDay}}</text>
+              <text class="ym-text">{{item.cardYM}}</text>
+              <text class="card-mood-chip">{{item.mood}}</text>
+            </view>
+            <view class="card-divider"></view>
+
+            <image
+              wx:if="{{item.images && item.images.length}}"
+              class="card-cover-img"
+              src="{{item.images[0]}}"
+              mode="aspectFill"
+            />
+            <view class="card-excerpt">{{item.content || (item.audioPath ? '【原声语音日记】' : '【照片日记】')}}</view>
+
+            <view class="card-foot-meta">
+              <text>{{item.timeLabel}}</text>
+              <text wx:if="{{item.images && item.images.length}}"> · {{item.images.length}} 张图</text>
+              <text wx:if="{{item.audioPath}}"> · {{item.audioDuration}}秒录音</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+
+      <view class="cover-hint">
+        {{diaries.length ? '左右滑动翻阅往日日记（共 ' + diaries.length + ' 篇）' : '点击上方按钮，写下第一篇日记'}}
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 日历屏：按月查看全年每一天是否写日记 ==================== -->
+  <block wx:elif="{{step === 'calendar'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">日记日历</view>
+      <view class="nav-link" bindtap="onToggleFont">{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</view>
+    </view>
+
+    <view class="cal-stage">
+      <!-- 年月切换条（点中间可直接选任意年份与月份） -->
+      <view class="cal-bar">
+        <view class="cal-arrow" bindtap="onPrevMonth">‹</view>
+        <picker mode="date" fields="month" value="{{calMonthPicker}}" bindchange="onPickMonth">
+          <view class="cal-ym-pick">
+            <text>{{calYear}}年 {{calMonth}}月</text>
+            <text class="cal-caret">▾</text>
+          </view>
+        </picker>
+        <view class="cal-arrow" bindtap="onNextMonth">›</view>
+      </view>
+
+      <view class="cal-summary">
+        本月已记录 {{calMonthWrittenDays}} 天 · {{calYear}}年共 {{calYearCount}} 篇
+      </view>
+
+      <!-- 日历网格主体 -->
+      <view class="cal-card">
+        <view class="week-head">
+          <text class="wh-item">日</text>
+          <text class="wh-item">一</text>
+          <text class="wh-item">二</text>
+          <text class="wh-item">三</text>
+          <text class="wh-item">四</text>
+          <text class="wh-item">五</text>
+          <text class="wh-item">六</text>
+        </view>
+
+        <view class="day-grid">
+          <view
+            wx:for="{{calDays}}"
+            wx:key="key"
+            class="day-cell"
+            data-key="{{item.dateKey}}"
+            bindtap="onSelectCalDay"
+          >
+            <view
+              wx:if="{{!item.empty}}"
+              class="day-circle {{item.hasDiary ? 'has-diary' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.isSelected ? 'is-selected' : ''}}"
+            >
+              <text class="day-num">{{item.day}}</text>
+              <view wx:if="{{item.hasDiary}}" class="day-dot"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 所选日期的日记预览区 -->
+      <view class="cal-preview">
+        <view class="cp-head">
+          <text class="cp-date">{{selectedDateKey}}</text>
+          <text wx:if="{{selectedDayDiaries.length}}" class="cp-tag">已记录 {{selectedDayDiaries.length}} 篇</text>
+          <text wx:else class="cp-tag is-empty">未记录</text>
+        </view>
+
+        <scroll-view wx:if="{{selectedDayDiaries.length}}" class="cp-list" scroll-y="true">
+          <view
+            wx:for="{{selectedDayDiaries}}"
+            wx:key="id"
+            class="cp-item"
+            data-id="{{item.id}}"
+            data-from="calendar"
+            bindtap="onOpenDetail"
+          >
+            <view class="cp-item-top">
+              <text class="cp-mood">{{item.mood}}</text>
+              <text class="cp-time">{{item.timeLabel}}</text>
+            </view>
+            <view class="cp-excerpt">{{item.content || (item.audioPath ? '【原声语音日记】' : '【照片日记】')}}</view>
+          </view>
+        </scroll-view>
+
+        <view wx:else class="cp-empty">
+          <view wx:if="{{selectedDateKey === todayKey}}" class="cp-write-btn" bindtap="onStartNew">
+            记录今天
+          </view>
+          <text wx:else class="cp-empty-txt">这一天没有日记记录</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 第 2 屏：一屏极简选心情 ==================== -->
+  <block wx:elif="{{step === 'mood'}}">
+    <view class="top-nav pure-white">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center"></view>
+      <view class="nav-link muted" bindtap="onSkipMood">跳过</view>
+    </view>
+
+    <view class="mood-stage">
+      <view class="mood-heading">今天心情怎么样？</view>
+      <view class="mood-sub">选一个标签，记下此刻感受</view>
+
+      <view class="mood-grid">
+        <view
+          wx:for="{{moodOptions}}"
+          wx:key="*this"
+          class="mood-circle {{selectedMood === item ? 'is-selected' : ''}}"
+          data-mood="{{item}}"
+          bindtap="onSelectMood"
+        >
+          <text class="mood-circle-text">{{item}}</text>
+        </view>
+        <view class="mood-circle is-add" bindtap="onAddCustomMood">
+          <text class="mood-circle-text">+ 自定义</text>
+        </view>
+      </view>
+
+      <view class="mood-next-btn" bindtap="onGoWrite" hover-class="btn-hover">
+        开始写日记
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 第 3 屏：纯净全屏写作纸张（无需滚动） ==================== -->
+  <block wx:elif="{{step === 'write'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-date-title">
+        <text class="nav-day">{{todayDay}}</text>
+        <text class="nav-ym">{{todayYM}}</text>
+      </view>
+      <view class="nav-save" bindtap="onSaveDiary">完成</view>
+    </view>
+
+    <view class="write-stage">
+      <!-- 轻盈横向照片条（最多 6 张） -->
+      <scroll-view class="photo-strip" scroll-x="true">
+        <view class="photo-strip-inner">
+          <view wx:for="{{images}}" wx:key="*this" class="thumb-item">
+            <image
+              class="thumb-img"
+              src="{{item}}"
+              mode="aspectFill"
+              data-src="{{item}}"
+              data-urls="{{images}}"
+              bindtap="onPreviewImage"
+            />
+            <view class="thumb-del" data-idx="{{index}}" catchtap="onRemoveImage">×</view>
+          </view>
+          <view wx:if="{{images.length < 6}}" class="thumb-item thumb-add" bindtap="onAddImages">
+            <image class="thumb-cam" src="/assets/icons/camera.png" mode="aspectFit" />
+            <text class="thumb-add-txt">{{images.length ? images.length + '/6' : '加照片'}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 标题 + 心情小标签 -->
+      <input
+        class="write-title-input"
+        value="{{title}}"
+        placeholder="起个标题（选填）"
+        placeholder-class="ph-light"
+        maxlength="24"
+        bindinput="onInputTitle"
+      />
+      <view class="write-tag-row">
+        <view class="tiny-tag" bindtap="onAddCustomMood">心情 · {{selectedMood}}</view>
+        <view
+          wx:if="{{audioPath}}"
+          class="tiny-tag tag-audio {{playingAudioKey === 'draft' ? 'is-playing' : ''}}"
+          data-key="draft"
+          data-src="{{audioPath}}"
+          bindtap="onPlayAudio"
+        >
+          {{playingAudioKey === 'draft' ? '停止播放' : '原声 ' + audioDuration + 's'}}
+        </view>
+        <view wx:if="{{audioPath}}" class="tiny-del" bindtap="onRemoveAudio">删录音</view>
+      </view>
+
+      <!-- 铺满整屏的纯净正文区 -->
+      <textarea
+        class="write-body-area"
+        value="{{content}}"
+        placeholder="写下今天的故事…"
+        placeholder-class="ph-light"
+        maxlength="1500"
+        show-confirm-bar="{{false}}"
+        bindinput="onInputContent"
+      />
+
+      <!-- 录音进行中提示条 -->
+      <view wx:if="{{recording}}" class="recording-bar" bindtap="onToggleRecord">
+        <text>正在录制原声 {{recordSec}}s · 点击结束并保存</text>
+      </view>
+
+      <!-- 底部极简工具条 -->
+      <view class="write-toolbar">
+        <view class="tb-left">
+          <view class="tb-btn" bindtap="onAddImages">
+            <image class="tb-icon" src="/assets/icons/camera.png" mode="aspectFit" />
+            <text>照片</text>
+          </view>
+          <view class="tb-btn {{recording ? 'is-rec' : ''}}" bindtap="onToggleRecord">
+            <image class="tb-icon" src="{{recording ? '/assets/icons/stop-white.png' : '/assets/icons/mic.png'}}" mode="aspectFit" />
+            <text>{{recording ? '停止' : '录音'}}</text>
+          </view>
+          <view class="tb-btn" bindtap="onPolishText">
+            <text>{{polishing ? '润色中' : '润色'}}</text>
+          </view>
+        </view>
+        <view class="word-count">共 {{content.length}} 字</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 第 4 屏：单篇日记阅读页 ==================== -->
+  <block wx:elif="{{step === 'detail' && currentDetail}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-date-title">
+        <text class="nav-day">{{currentDetail.cardDay}}</text>
+        <text class="nav-ym">{{currentDetail.cardYM}}</text>
+      </view>
+      <view class="nav-link" bindtap="onEditDetail">修改</view>
+    </view>
+
+    <scroll-view class="detail-scroll" scroll-y="true">
+      <view class="detail-inner">
+        <view class="detail-tags">
+          <text class="tiny-tag">{{currentDetail.mood}}</text>
+          <text class="detail-time">{{currentDetail.timeLabel}}</text>
+        </view>
+
+        <view wx:if="{{currentDetail.images && currentDetail.images.length}}" class="detail-imgs">
+          <image
+            wx:for="{{currentDetail.images}}"
+            wx:key="*this"
+            class="detail-img"
+            src="{{item}}"
+            mode="aspectFill"
+            data-src="{{item}}"
+            data-urls="{{currentDetail.images}}"
+            bindtap="onPreviewImage"
+          />
+        </view>
+
+        <view
+          wx:if="{{currentDetail.audioPath}}"
+          class="detail-audio {{playingAudioKey === currentDetail.id ? 'is-playing' : ''}}"
+          data-key="{{currentDetail.id}}"
+          data-src="{{currentDetail.audioPath}}"
+          bindtap="onPlayAudio"
+        >
+          <image
+            class="tb-icon"
+            src="{{playingAudioKey === currentDetail.id ? '/assets/icons/stop-white.png' : '/assets/icons/speaker.png'}}"
+            mode="aspectFit"
+          />
+          <text>{{playingAudioKey === currentDetail.id ? '停止播放原声' : '听原声录音（' + currentDetail.audioDuration + '秒）'}}</text>
+        </view>
+
+        <text wx:if="{{currentDetail.content}}" class="detail-content" user-select="true">{{currentDetail.content}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="detail-foot">
+      <view wx:if="{{currentDetail.content}}" class="foot-btn" bindtap="onReadDetail">
+        {{readingTts ? '停止朗读' : '朗读'}}
+      </view>
+      <view wx:if="{{currentDetail.content}}" class="foot-btn" bindtap="onCopyDetail">复制</view>
+      <view class="foot-btn is-del" bindtap="onDeleteDetail">删除</view>
+    </view>
+  </block>
+</view>

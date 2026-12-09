@@ -1,0 +1,123 @@
+<view class="game-page {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 视图 1：益智 2x2 清爽四宫格 -->
+  <block wx:if="{{view === 'home'}}">
+    <view class="header-row">
+      <text class="page-title">益智休闲</text>
+      <view class="font-pill" bindtap="onToggleFont">
+        {{fontScale === 'xlarge' ? '标准字' : '大字模式'}}
+      </view>
+    </view>
+
+    <view class="group-title">棋类对弈</view>
+    <view class="grid-2">
+      <view class="tile" bindtap="onOpenChessLobby" hover-class="tile-hover">
+        <view class="tile-icon bg-rose">
+          <image class="ico" src="/assets/icons/chess-color.png" mode="aspectFit" />
+        </view>
+        <view class="tile-name">中国象棋</view>
+        <view class="tile-sub">人机 · 双人 · 联机</view>
+      </view>
+
+      <view class="tile" bindtap="onOpenGomokuLobby" hover-class="tile-hover">
+        <view class="tile-icon bg-amber">
+          <image class="ico" src="/assets/icons/gomoku-color.png" mode="aspectFit" />
+        </view>
+        <view class="tile-name">五子棋</view>
+        <view class="tile-sub">人机 · 双人 · 联机</view>
+      </view>
+    </view>
+
+    <view class="group-title mt-28">文字健脑</view>
+    <view class="grid-2">
+      <view class="tile" bindtap="onOpenIdiomFill" hover-class="tile-hover">
+        <view class="tile-icon bg-blue">
+          <image class="ico" src="/assets/icons/idiom-fill.png" mode="aspectFit" />
+        </view>
+        <view class="tile-name">成语填字</view>
+        <view class="tile-sub">点选汉字通关</view>
+      </view>
+
+      <view class="tile" bindtap="onOpenIdiomChain" hover-class="tile-hover">
+        <view class="tile-icon bg-green">
+          <image class="ico" src="/assets/icons/idiom-chain.png" mode="aspectFit" />
+        </view>
+        <view class="tile-name">成语接龙</view>
+        <view class="tile-sub">首尾相接附释义</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 视图 2：中国象棋 / 五子棋 统一模式选择屏 -->
+  <block wx:else>
+    <view class="header-row">
+      <view class="back-link" bindtap="onBackHome">‹ 返回</view>
+      <text class="sub-page-title">{{view === 'gomoku' ? '五子棋' : '中国象棋'}}</text>
+      <view class="back-placeholder"></view>
+    </view>
+
+    <view class="hero-panel">
+      <view class="hero-top">
+        <view class="hero-ico-box {{view === 'gomoku' ? 'bg-amber' : 'bg-rose'}}">
+          <image
+            class="hero-ico"
+            src="{{view === 'gomoku' ? '/assets/icons/gomoku-color.png' : '/assets/icons/chess-color.png'}}"
+            mode="aspectFit"
+          />
+        </view>
+        <view class="hero-txt">
+          <view class="hero-title">人机对弈</view>
+          <view class="hero-sub">支持悔棋与走法提示</view>
+        </view>
+      </view>
+
+      <view class="seg-bar">
+        <view class="seg-item {{aiLevel === 'easy' ? 'is-on' : ''}}" data-level="easy" bindtap="onSelectLevel">休闲</view>
+        <view class="seg-item {{aiLevel === 'medium' ? 'is-on' : ''}}" data-level="medium" bindtap="onSelectLevel">适中</view>
+        <view class="seg-item {{aiLevel === 'hard' ? 'is-on' : ''}}" data-level="hard" bindtap="onSelectLevel">进阶</view>
+      </view>
+
+      <view class="seg-bar side-bar">
+        <view class="seg-item {{playerSide === 'first' ? 'is-on' : ''}}" data-side="first" bindtap="onSelectSide">
+          <view class="side-dot {{view === 'gomoku' ? 'dot-black' : 'dot-red'}}"></view>
+          <text>{{view === 'gomoku' ? '执黑（先手）' : '执红（先手）'}}</text>
+        </view>
+        <view class="seg-item {{playerSide === 'second' ? 'is-on' : ''}}" data-side="second" bindtap="onSelectSide">
+          <view class="side-dot {{view === 'gomoku' ? 'dot-white' : 'dot-ink'}}"></view>
+          <text>{{view === 'gomoku' ? '执白（后手）' : '执黑（后手）'}}</text>
+        </view>
+      </view>
+
+      <view class="primary-bar" bindtap="onStartAI" hover-class="btn-hover">开始对局</view>
+    </view>
+
+    <view class="group-title">双人对弈</view>
+    <view class="pk-grid">
+      <view class="pk-tile" bindtap="onStartLocalPK" hover-class="tile-hover">
+        <view class="pk-name">面对面</view>
+        <view class="pk-sub">同机轮流落子</view>
+        <view class="pk-go">进入 ›</view>
+      </view>
+
+      <view class="pk-tile" bindtap="onCreateRoom" hover-class="tile-hover">
+        <view class="pk-name">{{creating ? '创建中…' : '好友联机'}}</view>
+        <view class="pk-sub">建房发给微信好友</view>
+        <view class="pk-go is-green">建房 ›</view>
+      </view>
+    </view>
+
+    <view class="join-panel">
+      <input
+        class="room-input"
+        type="number"
+        maxlength="4"
+        value="{{roomCodeInput}}"
+        placeholder="输入 4 位房间号加入好友对局"
+        placeholder-class="ph-light"
+        bindinput="onRoomInput"
+      />
+      <view class="join-btn {{joining ? 'is-busy' : ''}}" bindtap="onJoinRoom">
+        {{joining ? '加入中' : '加入'}}
+      </view>
+    </view>
+  </block>
+</view>

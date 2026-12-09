@@ -1,0 +1,80 @@
+<view class="page-wrap {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <nav-header
+    showBackHome="{{false}}"
+    fontScale="{{fontScale}}"
+    bind:togglefont="onToggleFont"
+  />
+
+  <!-- 极简留白欢迎区 -->
+  <view class="welcome-section">
+    <view class="welcome-title">{{greeting}}，欢迎使用益路小助</view>
+    <view class="welcome-sub">语音起草通知、拍照识字读重点，简单好用</view>
+  </view>
+
+  <!-- 核心功能：大卡片双主入口 -->
+  <view class="group-label">常用功能</view>
+
+  <view class="main-card" bindtap="goNotice" hover-class="card-hover">
+    <view class="icon-badge badge-green">
+      <image class="icon-img" src="/assets/icons/mic.png" mode="aspectFit" />
+    </view>
+    <view class="card-info">
+      <view class="card-title">语音写通知</view>
+      <view class="card-desc">口述要点，自动整理群通知、邀请函与讲稿</view>
+    </view>
+    <view class="card-chevron">›</view>
+  </view>
+
+  <view class="main-card" bindtap="goReader" hover-class="card-hover">
+    <view class="icon-badge badge-amber">
+      <image class="icon-img" src="/assets/icons/camera.png" mode="aspectFit" />
+    </view>
+    <view class="card-info">
+      <view class="card-title">拍照识字</view>
+      <view class="card-desc">拍药盒、说明书或纸质文件，提炼重点并朗读</view>
+    </view>
+    <view class="card-chevron">›</view>
+  </view>
+
+  <!-- 次级预告：两列并排，主次分明不占地 -->
+  <view class="group-label mt-32">更多服务</view>
+  <view class="soon-grid">
+    <view class="soon-card" data-name="政策解读" bindtap="goComingSoon" hover-class="card-hover">
+      <view class="soon-top">
+        <view class="icon-badge-sm">
+          <image class="icon-img-sm" src="/assets/icons/book.png" mode="aspectFit" />
+        </view>
+        <text class="soon-tag">敬请期待</text>
+      </view>
+      <view class="soon-title">政策解读</view>
+      <view class="soon-desc">梳理惠民政策要点与办事流程</view>
+    </view>
+
+    <view class="soon-card" data-name="老照片修复" bindtap="goComingSoon" hover-class="card-hover">
+      <view class="soon-top">
+        <view class="icon-badge-sm">
+          <image class="icon-img-sm" src="/assets/icons/photo.png" mode="aspectFit" />
+        </view>
+        <text class="soon-tag">敬请期待</text>
+      </view>
+      <view class="soon-title">老照片修复</view>
+      <view class="soon-desc">模糊老照片一键清晰、自然上色</view>
+    </view>
+  </view>
+
+  <!-- 轻量历史记录条 -->
+  <view class="history-bar" bindtap="goHistory" hover-class="card-hover">
+    <view class="history-left">
+      <view class="history-icon-wrap">
+        <image class="history-icon" src="/assets/icons/history.png" mode="aspectFit" />
+      </view>
+      <text class="history-text">查看历史记录</text>
+    </view>
+    <view class="history-right">
+      <text class="history-count">{{historyCount}} 条</text>
+      <text class="card-chevron">›</text>
+    </view>
+  </view>
+
+  <view class="footer-brand">湖北省老教授协会 · 科技益路行志愿服务</view>
+</view>

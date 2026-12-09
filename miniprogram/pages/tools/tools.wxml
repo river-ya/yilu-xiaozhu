@@ -1,0 +1,103 @@
+<view class="tools-page {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 极简顶部标题行 -->
+  <view class="header-row">
+    <text class="page-title">全部功能</text>
+    <view class="font-pill" bindtap="onToggleFont">
+      {{fontScale === 'xlarge' ? '标准字' : '大字模式'}}
+    </view>
+  </view>
+
+  <scroll-view class="tools-scroll" scroll-y="true">
+    <!-- 分组 1：智能助手（2x2 整齐四宫格） -->
+    <view class="group-box">
+      <view class="group-title">智能助手</view>
+      <view class="grid-2">
+        <view class="tile" bindtap="goNotice" hover-class="tile-hover">
+          <view class="tile-icon bg-green">
+            <image class="ico" src="/assets/icons/mic.png" mode="aspectFit" />
+          </view>
+          <view class="tile-name">语音写通知</view>
+          <view class="tile-sub">口述整理文稿</view>
+        </view>
+
+        <view class="tile" bindtap="goReader" hover-class="tile-hover">
+          <view class="tile-icon bg-amber">
+            <image class="ico" src="/assets/icons/camera.png" mode="aspectFit" />
+          </view>
+          <view class="tile-name">拍照识字</view>
+          <view class="tile-sub">药盒与文件重点</view>
+        </view>
+
+        <view class="tile" bindtap="goPolicy" hover-class="tile-hover">
+          <view class="tile-icon bg-blue">
+            <image class="ico" src="/assets/icons/book-color.png" mode="aspectFit" />
+          </view>
+          <view class="tile-name">政策解读</view>
+          <view class="tile-sub">看懂办事流程</view>
+        </view>
+
+        <view class="tile" bindtap="goAntifraud" hover-class="tile-hover">
+          <view class="tile-icon bg-red">
+            <image class="ico" src="/assets/icons/shield-color.png" mode="aspectFit" />
+          </view>
+          <view class="tile-name">防诈骗查一查</view>
+          <view class="tile-sub">辨别可疑消息</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分组 2：生活服务（2x2 整齐四宫格） -->
+    <view class="group-box">
+      <view class="group-title">生活服务</view>
+      <view class="grid-2">
+        <view class="tile" bindtap="goDiary" hover-class="tile-hover">
+          <view class="tile-icon bg-teal">
+            <image class="ico" src="/assets/icons/diary-color.png" mode="aspectFit" />
+          </view>
+          <view class="tile-name">日记本</view>
+          <view class="tile-sub">月历图文原声</view>
+        </view>
+
+        <view class="tile" bindtap="goMedicine" hover-class="tile-hover">
+          <view class="tile-head-row">
+            <view class="tile-icon bg-orange">
+              <image class="ico" src="/assets/icons/pill-color.png" mode="aspectFit" />
+            </view>
+            <text wx:if="{{pendingMedCount > 0}}" class="dot-badge">待服 {{pendingMedCount}}</text>
+          </view>
+          <view class="tile-name">吃药提醒</view>
+          <view class="tile-sub">打卡与响铃</view>
+        </view>
+
+        <view class="tile" bindtap="goContacts" hover-class="tile-hover">
+          <view class="tile-icon bg-green">
+            <image class="ico" src="/assets/icons/phone-color.png" mode="aspectFit" />
+          </view>
+          <view class="tile-name">亲情呼叫卡</view>
+          <view class="tile-sub">一键拨打家人</view>
+        </view>
+
+        <view class="tile" bindtap="goPhoto" hover-class="tile-hover">
+          <view class="tile-icon bg-rose">
+            <image class="ico" src="/assets/icons/photo-color.png" mode="aspectFit" />
+          </view>
+          <view class="tile-name">老照片修复</view>
+          <view class="tile-sub">去黄清晰增强</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部极简列表项：历史记录 -->
+    <view class="cell-row" bindtap="goHistory" hover-class="tile-hover">
+      <view class="cell-left">
+        <image class="cell-ico" src="/assets/icons/history.png" mode="aspectFit" />
+        <text class="cell-title">历史记录</text>
+      </view>
+      <view class="cell-right">
+        <text class="cell-meta">{{historyCount}}</text>
+        <text class="cell-arrow">›</text>
+      </view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+</view>

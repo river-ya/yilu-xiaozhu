@@ -1,0 +1,18 @@
+<view class="nav-wrap {{fontScale === 'xlarge' ? 'is-xlarge' : ''}}">
+  <view class="nav-top-row">
+    <view wx:if="{{showBackHome}}" class="back-btn" bindtap="onBackHome" hover-class="back-btn-hover">
+      <text class="back-arrow">‹</text>
+      <text>返回</text>
+    </view>
+    <view wx:else class="brand-pill">
+      <view class="brand-dot"></view>
+      <text class="brand-text">科技益路行</text>
+    </view>
+
+    <view class="font-btn" bindtap="onToggleFont" hover-class="font-btn-hover">
+      <text class="font-badge">{{fontScale === 'xlarge' ? 'A-' : 'A+'}}</text>
+      <text>{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</text>
+    </view>
+  </view>
+  <view wx:if="{{title}}" class="nav-title">{{title}}</view>
+</view>

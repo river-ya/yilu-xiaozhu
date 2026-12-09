@@ -1,0 +1,103 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 屏 1：选择文稿类型 -->
+  <block wx:if="{{step === 'type'}}">
+    <view class="top-nav pure-white">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">语音写通知</view>
+      <view class="nav-link" bindtap="onToggleFont">{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</view>
+    </view>
+
+    <view class="type-stage">
+      <view class="stage-heading">想写哪种文稿？</view>
+      <view class="stage-sub">选一个类型，开口说几句就能整理好</view>
+
+      <view class="type-cards">
+        <view
+          wx:for="{{templates}}"
+          wx:key="id"
+          class="type-card"
+          data-id="{{item.id}}"
+          bindtap="onSelectTemplate"
+          hover-class="card-hover"
+        >
+          <view class="tc-main">
+            <view class="tc-title">{{item.name}}</view>
+            <view class="tc-desc">{{item.shortDesc}}</view>
+          </view>
+          <text class="tc-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 屏 2：纯净口述/输入大屏（不滚动） -->
+  <block wx:elif="{{step === 'input'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 重选</view>
+      <view class="nav-center">{{currentTemplate.name}}</view>
+      <view class="demo-chip" bindtap="onFillDemo">示例</view>
+    </view>
+
+    <view class="input-stage">
+      <textarea
+        class="clean-area"
+        value="{{inputText}}"
+        placeholder="{{currentTemplate.placeholder}}"
+        placeholder-class="ph-light"
+        maxlength="600"
+        show-confirm-bar="{{false}}"
+        bindinput="onInput"
+      />
+
+      <view wx:if="{{inputText}}" class="clear-line">
+        <text class="clear-link" bindtap="onClearInput">清空重写</text>
+      </view>
+
+      <view class="input-bottom">
+        <voice-btn
+          fontScale="{{fontScale}}"
+          disabled="{{loading}}"
+          bind:result="onVoiceResult"
+        />
+        <button
+          class="btn-primary mt-20 {{loading ? 'btn-disabled' : ''}}"
+          disabled="{{loading}}"
+          bindtap="onGenerate"
+        >
+          {{loading ? '正在整理…' : '生成内容'}}
+        </button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 屏 3：纯净成品结果屏 -->
+  <block wx:elif="{{step === 'result'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 修改</view>
+      <view class="nav-center">{{resultTitle}}</view>
+      <view class="nav-link" bindtap="onToggleFont">{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</view>
+    </view>
+
+    <scroll-view class="result-scroll" scroll-y="true">
+      <view class="result-inner">
+        <text class="result-text" user-select="true">{{resultText}}</text>
+        <view class="result-note">{{disclaimer}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="result-foot">
+      <view class="rf-btn rf-soft {{playing ? 'is-playing' : ''}}" bindtap="onToggleRead">
+        <image class="rf-icon" src="{{playing ? '/assets/icons/stop-white.png' : '/assets/icons/speaker.png'}}" mode="aspectFit" />
+        <text>{{playing ? '停止' : '朗读'}}</text>
+      </view>
+      <view class="rf-btn rf-main" bindtap="onCopyResult">
+        <image class="rf-icon" src="/assets/icons/copy-white.png" mode="aspectFit" />
+        <text>复制全文</text>
+      </view>
+      <view class="rf-btn rf-soft" bindtap="onRetry">
+        <image class="rf-icon" src="/assets/icons/refresh.png" mode="aspectFit" />
+        <text>重写</text>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,193 @@
+<view class="chat-page {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 顶部轻量工具栏 -->
+  <view class="top-bar">
+    <view class="top-left-group">
+      <view class="pill-btn" bindtap="onOpenDrawer" hover-class="pill-hover">
+        <image class="pill-icon" src="/assets/icons/history.png" mode="aspectFit" />
+        <text>历史</text>
+      </view>
+      <view
+        class="pill-btn {{messages.length === 0 ? 'is-muted' : ''}}"
+        bindtap="onNewChat"
+        hover-class="pill-hover"
+      >
+        + 新对话
+      </view>
+    </view>
+
+    <view class="pill-btn font-pill" bindtap="onToggleFont" hover-class="pill-hover">
+      <text class="font-tag">{{fontScale === 'xlarge' ? 'A-' : 'A+'}}</text>
+      <text>{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</text>
+    </view>
+  </view>
+
+  <!-- 中间对话内容区 -->
+  <scroll-view
+    class="chat-scroll"
+    scroll-y="true"
+    scroll-into-view="{{scrollIntoId}}"
+    scroll-with-animation="true"
+  >
+    <!-- 空状态：豆包/元宝式极简欢迎与快捷提问 -->
+    <view wx:if="{{messages.length === 0}}" class="empty-state">
+      <image class="hero-logo" src="/assets/icons/avatar-logo.png" mode="aspectFill" />
+      <view class="hero-title">您好，有什么可以帮您？</view>
+
+      <view class="quick-list">
+        <view
+          wx:for="{{quickPrompts}}"
+          wx:key="*this"
+          class="quick-item"
+          data-text="{{item}}"
+          bindtap="onTapQuick"
+          hover-class="quick-hover"
+        >
+          <text class="quick-text">{{item}}</text>
+          <text class="quick-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view wx:else class="msg-list">
+      <view
+        wx:for="{{messages}}"
+        wx:key="id"
+        class="msg-row {{item.role === 'user' ? 'row-user' : 'row-ai'}}"
+      >
+        <view wx:if="{{item.role === 'user'}}" class="bubble bubble-user">
+          <image
+            wx:if="{{item.imagePath}}"
+            class="bubble-img"
+            src="{{item.imagePath}}"
+            mode="widthFix"
+          />
+          <text class="bubble-text" user-select="true">{{item.content}}</text>
+        </view>
+
+        <view wx:else class="bubble bubble-ai">
+          <text class="bubble-text" user-select="true">{{item.content}}</text>
+          <view class="bubble-actions">
+            <view
+              class="mini-action {{playingId === item.id ? 'is-active' : ''}}"
+              data-id="{{item.id}}"
+              data-content="{{item.content}}"
+              bindtap="onReadMsg"
+            >
+              <image
+                class="mini-icon"
+                src="{{playingId === item.id ? '/assets/icons/stop-white.png' : '/assets/icons/speaker.png'}}"
+                mode="aspectFit"
+              />
+              <text>{{playingId === item.id ? '停止朗读' : '语音朗读'}}</text>
+            </view>
+            <view
+              class="mini-action"
+              data-content="{{item.content}}"
+              bindtap="onCopyMsg"
+            >
+              <image class="mini-icon" src="/assets/icons/copy-green.png" mode="aspectFit" />
+              <text>复制</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 思考中占位气泡 -->
+      <view wx:if="{{sending}}" class="msg-row row-ai">
+        <view class="bubble bubble-ai thinking-bubble">
+          <text class="thinking-text">正在思考，请稍候…</text>
+        </view>
+      </view>
+
+      <view class="chat-disclaimer">{{disclaimer}}</view>
+    </view>
+
+    <view id="msg-bottom" class="scroll-anchor"></view>
+  </scroll-view>
+
+  <!-- 底部豆包风极简输入栏 -->
+  <view class="composer-wrap">
+    <view class="composer-box">
+      <view class="icon-circle" bindtap="onChooseImage" hover-class="circle-hover">
+        <image class="tool-icon" src="/assets/icons/camera.png" mode="aspectFit" />
+      </view>
+
+      <view class="icon-circle" bindtap="onToggleInputMode" hover-class="circle-hover">
+        <image
+          class="tool-icon"
+          src="{{inputMode === 'text' ? '/assets/icons/mic.png' : '/assets/icons/keyboard.png'}}"
+          mode="aspectFit"
+        />
+      </view>
+
+      <block wx:if="{{inputMode === 'text'}}">
+        <input
+          class="chat-input"
+          value="{{inputText}}"
+          placeholder="发消息，说方言也可用键盘语音…"
+          placeholder-class="input-placeholder"
+          confirm-type="send"
+          adjust-position="true"
+          bindinput="onInput"
+          bindconfirm="onSendText"
+        />
+        <view
+          class="send-btn {{inputText && !sending ? 'is-ready' : ''}}"
+          bindtap="onSendText"
+        >
+          <image class="send-icon" src="/assets/icons/send-white.png" mode="aspectFit" />
+        </view>
+      </block>
+
+      <view
+        wx:else
+        class="voice-hold-bar {{recording ? 'is-recording' : ''}}"
+        bindtap="onTapVoiceBar"
+      >
+        <text>{{recognizingVoice ? '正在识别语音…' : (recording ? '正在听您说话 ' + recordSeconds + 's · 点击发送' : '点击开始说话')}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 左侧豆包风历史对话抽屉 -->
+  <view wx:if="{{showDrawer}}" class="drawer-mask" bindtap="onCloseDrawer"></view>
+  <view class="drawer-panel {{showDrawer ? 'is-open' : ''}}">
+    <view class="drawer-head">
+      <text class="drawer-title">历史对话</text>
+      <view class="drawer-close" bindtap="onCloseDrawer">关闭</view>
+    </view>
+
+    <scroll-view class="drawer-list" scroll-y="true">
+      <view wx:if="{{sessions.length === 0}}" class="drawer-empty">
+        <text>暂无历史对话</text>
+      </view>
+
+      <view
+        wx:for="{{sessions}}"
+        wx:key="id"
+        class="session-item {{currentSessionId === item.id ? 'is-current' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectSession"
+      >
+        <view class="session-main">
+          <view class="session-title">{{item.title}}</view>
+          <view class="session-meta">{{item.updatedAt}} · {{item.count}} 条消息</view>
+        </view>
+        <view
+          class="session-del"
+          data-id="{{item.id}}"
+          catchtap="onDeleteSession"
+        >
+          删除
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="drawer-foot">
+      <button class="btn-primary drawer-new-btn" bindtap="onNewChat">
+        + 开启新对话
+      </button>
+    </view>
+  </view>
+</view>

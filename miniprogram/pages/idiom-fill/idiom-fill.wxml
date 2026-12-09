@@ -1,0 +1,64 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <view class="top-nav">
+    <view class="nav-link" bindtap="onBack">‹ 返回</view>
+    <picker mode="selector" range="{{levelLabels}}" value="{{levelIndex}}" bindchange="onPickLevel">
+      <view class="nav-center">第 {{levelIndex + 1}} / {{totalLevels}} 关 ▾</view>
+    </picker>
+    <view class="nav-switch" bindtap="onNextLevel">下一关</view>
+  </view>
+
+  <!-- 5x5 十字大字方格 -->
+  <view class="grid-panel">
+    <view class="word-grid">
+      <view
+        wx:for="{{cells}}"
+        wx:key="key"
+        class="g-cell"
+        data-key="{{item.key}}"
+        bindtap="onTapCell"
+      >
+        <view
+          wx:if="{{!item.empty}}"
+          class="tile {{item.isBlank ? 'is-blank' : 'is-fixed'}} {{item.active ? 'is-active' : ''}} {{item.wrong ? 'is-wrong' : ''}} {{solved ? 'is-solved' : ''}}"
+        >
+          <text class="tile-ch">{{item.char}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未通关：大字点选候选汉字 -->
+  <view wx:if="{{!solved}}" class="pick-panel">
+    <view class="pick-head">
+      <text class="pick-tip">点击下方汉字填入空缺</text>
+      <view class="hint-btn" bindtap="onHintOne">提示一字</view>
+    </view>
+
+    <view class="opt-grid">
+      <view
+        wx:for="{{options}}"
+        wx:key="id"
+        class="opt-btn {{item.used ? 'is-used' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTapOption"
+        hover-class="opt-hover"
+      >
+        {{item.char}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 通关：典故释义 + 下一关 -->
+  <view wx:else class="win-panel">
+    <view class="win-badge">回答正确</view>
+    <view class="meaning-item">
+      <text class="m-word">{{hWord}}：</text>
+      <text class="m-desc">{{hMeaning}}</text>
+    </view>
+    <view class="meaning-item">
+      <text class="m-word">{{vWord}}：</text>
+      <text class="m-desc">{{vMeaning}}</text>
+    </view>
+    <view class="next-btn" bindtap="onNextLevel">下一关</view>
+  </view>
+</view>

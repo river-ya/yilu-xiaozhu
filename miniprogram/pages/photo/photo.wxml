@@ -1,0 +1,106 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 屏 1：选修复方式与选照片 -->
+  <block wx:if="{{step === 'pick'}}">
+    <view class="top-nav pure-white">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">老照片修复</view>
+      <view class="nav-link"></view>
+    </view>
+
+    <view class="pick-stage">
+      <!-- 顶部简洁双模式切换 -->
+      <view class="mode-tabs">
+        <view
+          wx:for="{{modes}}"
+          wx:key="id"
+          class="mode-tab {{selectedMode === item.id ? 'is-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onSelectMode"
+        >
+          <view class="mt-name">{{item.name}}</view>
+          <view class="mt-desc">{{item.desc}}</view>
+        </view>
+      </view>
+
+      <!-- 未选图：极简留白选图区 -->
+      <view wx:if="{{!origPath}}" class="empty-pick">
+        <view class="photo-hero">
+          <image class="photo-hero-icon" src="/assets/icons/photo-color.png" mode="aspectFit" />
+        </view>
+        <view class="pick-sub">手机本地直接处理，保护照片隐私</view>
+        <view class="pick-actions">
+          <view class="dark-pill-btn" data-source="album" bindtap="onChoosePhoto">从相册选择</view>
+          <view class="outline-pill-btn" data-source="camera" bindtap="onChoosePhoto">翻拍老照片</view>
+        </view>
+      </view>
+
+      <!-- 已选图：大屏预览 + 开始修复 -->
+      <view wx:else class="chosen-pick">
+        <view class="preview-frame">
+          <image class="preview-img" src="{{origPath}}" mode="aspectFit" />
+        </view>
+        <view class="chosen-foot">
+          <view class="re-pick-btn" bindtap="onClearPhoto">重选</view>
+          <button
+            class="go-btn {{processing ? 'is-busy' : ''}}"
+            disabled="{{processing}}"
+            bindtap="onStartRestore"
+          >
+            {{processing ? '修复中…' : '开始修复'}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 屏 2：纯净前后对比与保存屏 -->
+  <block wx:elif="{{step === 'result'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 重选</view>
+      <view class="nav-center">修复对比</view>
+      <view class="zoom-link" bindtap="onPreviewRestored">看大图</view>
+    </view>
+
+    <view class="result-stage">
+      <view class="compare-stage" style="height: {{620 * imgRatio}}rpx;">
+        <image class="compare-img" src="{{restoredPath}}" mode="aspectFill" />
+        <view class="compare-before-clip" style="width: {{sliderPos}}%;">
+          <image class="compare-img-full" src="{{origPath}}" mode="aspectFill" style="height: {{620 * imgRatio}}rpx;" />
+        </view>
+        <view class="compare-divider" style="left: {{sliderPos}}%;">
+          <view class="divider-handle">↔</view>
+        </view>
+        <view class="tag-pill tag-left">修复前</view>
+        <view class="tag-pill tag-right">修复后</view>
+      </view>
+
+      <view class="slider-box">
+        <slider
+          min="0"
+          max="100"
+          value="{{sliderPos}}"
+          activeColor="#1F6E5C"
+          backgroundColor="#DDE5E2"
+          block-size="26"
+          bindchanging="onSliderChange"
+          bindchange="onSliderChange"
+        />
+        <view class="quick-compare-row">
+          <view class="qc-btn {{sliderPos === 100 ? 'is-on' : ''}}" data-pos="100" bindtap="onQuickCompare">原图</view>
+          <view class="qc-btn {{sliderPos === 50 ? 'is-on' : ''}}" data-pos="50" bindtap="onQuickCompare">对比</view>
+          <view class="qc-btn {{sliderPos === 0 ? 'is-on' : ''}}" data-pos="0" bindtap="onQuickCompare">修复后</view>
+        </view>
+      </view>
+
+      <button
+        class="save-pill-btn {{saving ? 'is-busy' : ''}}"
+        disabled="{{saving}}"
+        bindtap="onSaveAlbum"
+      >
+        {{saving ? '保存中…' : '保存到手机相册'}}
+      </button>
+    </view>
+  </block>
+
+  <canvas type="2d" id="enhanceCanvas" class="offscreen-canvas"></canvas>
+</view>

@@ -1,0 +1,57 @@
+<view class="gomoku-page {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <view class="top-nav">
+    <view class="nav-link" bindtap="onBack">‹ 返回</view>
+    <view class="nav-center">五子棋</view>
+    <view class="nav-step">第 {{stepCount}} 手</view>
+  </view>
+
+  <view class="status-card">
+    <view class="status-top">
+      <text class="mode-tag">{{modeLabel}}</text>
+      <text class="status-txt {{gameOver ? 'is-win' : ''}}">{{statusText}}</text>
+    </view>
+
+    <view wx:if="{{mode === 'online' && roomStatus === 'waiting'}}" class="room-row">
+      <view class="code-wrap" bindtap="onCopyRoomCode">
+        <text class="code-lbl">房间号</text>
+        <text class="code-num">{{roomCode}}</text>
+      </view>
+      <button class="share-btn" open-type="share">转发好友</button>
+    </view>
+  </view>
+
+  <!-- 13x13 高清梨花木纹五子棋盘 -->
+  <view class="board-shell">
+    <view class="board-box">
+      <image class="board-bg" src="/assets/icons/gomoku-board.png" mode="scaleToFill" />
+      <view class="board-grid">
+        <view
+          wx:for="{{cells}}"
+          wx:key="key"
+          class="cell"
+          data-r="{{item.r}}"
+          data-c="{{item.c}}"
+          bindtap="onTapCell"
+        >
+          <view wx:if="{{item.isHint}}" class="hint-ring"></view>
+          <view
+            wx:if="{{item.stone}}"
+            class="stone {{item.stone === 1 ? 'stone-black' : 'stone-white'}} {{item.isWin ? 'is-win-stone' : ''}}"
+          >
+            <view wx:if="{{item.isLast}}" class="last-dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{mode !== 'online'}}" class="ctrl-bar">
+    <button class="ctrl-btn btn-soft" bindtap="onUndo">悔棋</button>
+    <button class="ctrl-btn btn-soft" bindtap="onHint">提示</button>
+    <button class="ctrl-btn btn-main" bindtap="onRestart">重开</button>
+  </view>
+  <view wx:else class="ctrl-bar">
+    <button class="ctrl-btn btn-soft" open-type="share">邀请好友</button>
+    <button class="ctrl-btn btn-main" bindtap="onRestart">再来一局</button>
+  </view>
+</view>

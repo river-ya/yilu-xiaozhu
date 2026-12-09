@@ -1,0 +1,9 @@
+{
+  "name": "user-sync",
+  "version": "1.0.0",
+  "description": "益路小助 - 按微信 openid 静默同步个人日记、吃药提醒、亲情卡与历史记录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,87 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <!-- 屏 1：提问 / 选常见主题 / 拍文件 -->
+  <block wx:if="{{step === 'ask'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">政策解读</view>
+      <view class="photo-chip" bindtap="onChoosePhoto">
+        <image class="chip-icon" src="/assets/icons/camera.png" mode="aspectFit" />
+        <text>拍文件</text>
+      </view>
+    </view>
+
+    <view class="ask-stage">
+      <!-- 简洁快捷标签（横向 2 列或轻巧 4 项） -->
+      <view class="topic-grid">
+        <view
+          wx:for="{{topics}}"
+          wx:key="*this"
+          class="topic-pill"
+          data-text="{{item}}"
+          bindtap="onSelectTopic"
+          hover-class="pill-hover"
+        >
+          {{item}}
+        </view>
+      </view>
+
+      <!-- 纯净输入区 -->
+      <textarea
+        class="clean-area"
+        value="{{inputText}}"
+        placeholder="粘贴一段政策文字，或直接输入想问的政策问题…"
+        placeholder-class="ph-light"
+        maxlength="1200"
+        show-confirm-bar="{{false}}"
+        bindinput="onInput"
+      />
+
+      <!-- 若已拍文件，底部轻巧缩略预览条 -->
+      <view wx:if="{{imagePath}}" class="attached-bar">
+        <image class="attached-thumb" src="{{imagePath}}" mode="aspectFill" />
+        <text class="attached-text">已附政策文件照片</text>
+        <text class="attached-del" bindtap="onRemovePhoto">移除</text>
+      </view>
+
+      <view class="ask-foot">
+        <button
+          class="btn-primary {{loading ? 'btn-disabled' : ''}}"
+          disabled="{{loading}}"
+          bindtap="onExplain"
+        >
+          {{loading ? '正在解读…' : '开始解读'}}
+        </button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 屏 2：纯净大字三段式解读结果屏 -->
+  <block wx:elif="{{step === 'result'}}">
+    <view class="top-nav pure-white border-b">
+      <view class="nav-link" bindtap="onBack">‹ 返回</view>
+      <view class="nav-center">政策要点</view>
+      <view class="nav-link" bindtap="onToggleFont">{{fontScale === 'xlarge' ? '标准字' : '特大字'}}</view>
+    </view>
+
+    <scroll-view class="result-scroll" scroll-y="true">
+      <view class="result-inner">
+        <text class="result-text" user-select="true">{{resultText}}</text>
+        <view class="result-note">{{disclaimer}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="result-foot">
+      <view class="rf-btn rf-soft {{playing ? 'is-playing' : ''}}" bindtap="onToggleRead">
+        <image class="rf-icon" src="{{playing ? '/assets/icons/stop-white.png' : '/assets/icons/speaker.png'}}" mode="aspectFit" />
+        <text>{{playing ? '停止' : '朗读'}}</text>
+      </view>
+      <view class="rf-btn rf-main" bindtap="onCopyResult">
+        <image class="rf-icon" src="/assets/icons/copy-white.png" mode="aspectFit" />
+        <text>复制全文</text>
+      </view>
+      <view class="rf-btn rf-soft" bindtap="onAskAnother">
+        <text>再问一个</text>
+      </view>
+    </view>
+  </block>
+</view>

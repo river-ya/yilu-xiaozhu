@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "nav-header": "/components/nav-header/nav-header"
+  },
+  "navigationBarTitleText": "益路小助"
+}

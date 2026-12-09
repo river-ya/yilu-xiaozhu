@@ -1,0 +1,44 @@
+<view class="screen {{fontScale === 'xlarge' ? 'font-xlarge' : ''}}">
+  <view class="top-nav pure-white border-b">
+    <view class="nav-link" bindtap="onBack">‹ 返回</view>
+    <view class="nav-center">已接 {{score}} 龙</view>
+    <view class="nav-reset" bindtap="onRestart">重开</view>
+  </view>
+
+  <!-- 醒目接字提示条 -->
+  <view class="need-bar">
+    <view class="need-left">
+      <text class="need-lbl">请接开头字</text>
+      <view class="need-char-box">{{needChar}}</view>
+    </view>
+    <view class="hint-chip" bindtap="onHint">给我提示</view>
+  </view>
+
+  <!-- 接龙卡片流 -->
+  <scroll-view class="chain-scroll" scroll-y="true" scroll-into-view="{{scrollId}}" scroll-with-animation="true">
+    <view class="chain-list">
+      <view wx:for="{{records}}" wx:key="id" class="row {{item.who === 'user' ? 'row-user' : 'row-ai'}}">
+        <view class="card-bubble {{item.who === 'user' ? 'b-user' : 'b-ai'}}">
+          <view class="b-word">{{item.word}}</view>
+          <view class="b-mean">{{item.meaning}}</view>
+        </view>
+      </view>
+      <view id="chain-bottom" class="anchor"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-bar">
+    <input
+      class="chain-input"
+      value="{{inputVal}}"
+      placeholder="输入「{{needChar}}」字开头的成语…"
+      placeholder-class="ph-light"
+      maxlength="8"
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="onSubmit"
+    />
+    <view class="send-pill" bindtap="onSubmit">接龙</view>
+  </view>
+</view>

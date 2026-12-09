@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/chat/chat",
+    "pages/tools/tools",
+    "pages/game/game",
+    "pages/chess/chess",
+    "pages/gomoku/gomoku",
+    "pages/idiom-fill/idiom-fill",
+    "pages/idiom-chain/idiom-chain",
+    "pages/notice/notice",
+    "pages/reader/reader",
+    "pages/policy/policy",
+    "pages/antifraud/antifraud",
+    "pages/photo/photo",
+    "pages/diary/diary",
+    "pages/medicine/medicine",
+    "pages/contacts/contacts",
+    "pages/history/history"
+  ],
+  "window": {
+    "backgroundColor": "#F6F7F8",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F6F7F8",
+    "navigationBarTitleText": "益路小助",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7D8984",
+    "selectedColor": "#1F6E5C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "对话",
+        "iconPath": "assets/icons/tab-chat.png",
+        "selectedIconPath": "assets/icons/tab-chat-active.png"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "功能",
+        "iconPath": "assets/icons/tab-tools.png",
+        "selectedIconPath": "assets/icons/tab-tools-active.png"
+      },
+      {
+        "pagePath": "pages/game/game",
+        "text": "益智",
+        "iconPath": "assets/icons/tab-game.png",
+        "selectedIconPath": "assets/icons/tab-game-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
